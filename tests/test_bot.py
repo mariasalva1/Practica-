@@ -98,9 +98,13 @@ def test_prediccion_coincide_con_el_motor():
         match.step(cmd, rival.decide(match.state_for(pe.RIGHT)))
         siguiente = match.state_for(pe.LEFT)
 
-        # Comparamos con estado["ball_y"] (justo antes de rebotar en la raqueta)
-        if prediccion is not None and siguiente["rally_hits"] > estado["rally_hits"]:
-            assert abs(float(estado["ball_y"]) - prediccion) < 15.0
+        # Comparamos con la posición de impacto en nuestra raqueta
+        if (
+            prediccion is not None
+            and siguiente["rally_hits"] > estado["rally_hits"]
+            and float(siguiente["ball_x"]) == pytest.approx(plano_x)
+        ):
+            assert abs(float(siguiente["ball_y"]) - prediccion) < 15.0
             verificaciones += 1
             prediccion = None
 
