@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import math
 from typing import Any
-
+# Puntos relativos de impacto en la pala u in [-1, 1] que vamos a probar como candidatos;
+# 0.0 es el centro y los extremos (-0.8, 0.8) dan mayor velocidad de salida
 PUNTOS_U: tuple[float, ...] = (
     -0.8,
     -0.65,
@@ -27,11 +28,11 @@ PUNTOS_U: tuple[float, ...] = (
 
 def plegar(y: float, radio: float, alto: float) -> float:
     """Calcula la ordenada real tras cualquier número de rebotes en paredes."""
-    recorrido = alto - 2.0 * radio
-    m = (y - radio) % (2.0 * recorrido)
+    recorrido = alto - 2.0 * radio # Distancia útil entre el borde superior e inferior del centro de la bola
+    m = (y - radio) % (2.0 * recorrido) # Módulo para plegar la altura de la bola en el rango [radio, alto - radio]
     if m <= recorrido:
-        return radio + m
-    return radio + 2.0 * recorrido - m
+        return radio + m # Si está en la primera mitad del recorrido, no hay rebote
+    return radio + 2.0 * recorrido - m # Si está en la segunda mitad, hay rebote y se refleja la altura
 
 
 class Bot:
@@ -131,41 +132,35 @@ class Bot:
 
             rapidez_salida = ( rapidez_actual * speedup * (1.0 + edge_speedup * abs(u_real))) # Nueva rapidez de la bola al salir de nuestra pala
             vx_salida = rapidez_salida / math.hypot(1.0, pendiente) # Componente horizontal de la velocidad de salida
-            ticks_rival = distancia / vx_salida
-            y_rival = plegar(y_cruce + distancia * pendiente, radio, alto)
+            ticks_rival = distancia / vx_salida # Cuántos ticks tardará la bola en cruzar hasta el lado rival
+            y_rival = plegar(y_cruce + distancia * pendiente, radio, alto) # Altura final de la bola al llegar al rival (con rebotes)
 
-            nota = abs(y_rival - opp_y) - (ticks + ticks_rival) * vel_pala
+            nota = abs(y_rival - opp_y) - (ticks + ticks_rival) * vel_pala # Premia dejar lejos al rival y penaliza si tarda mucho
             if nota > mejor_nota:
-                mejor_nota = nota
-                mejor_y = candidato
+                mejor_nota = nota # Guarda la mejor puntuación encontrada hasta ahora
+                mejor_y = candidato # Guarda la posición de pala asociada a esa mejor opción
 
-        return mejor_y
+        return mejor_y # Devuelve la posición elegida para nuestra pala
 
-    def _calcular_objetivo(
-        self,
-        state: dict[str, Any],
-        vx: float,
-        vy: float,
-        ay: float,
-    ) -> float:
+    def _calcular_objetivo(self, state: dict[str, Any], vx: float, vy: float, ay: float) -> float:
         """Predice el cruce de la bola y devuelve la altura objetivo de la raqueta."""
-        field = state["field"]
-        alto = float(field["height"])
-        radio = float(field["ball_radius"])
-        plano_x = float(field["my_face_x"]) + radio
-        objetivo_y = alto / 2.0
+        field = state["field"] # Parámetros físicos del campo y de la bola
+        alto = float(field["height"]) # Altura del campo de juego
+        radio = float(field["ball_radius"]) # Radio de la bola
+        plano_x = float(field["my_face_x"]) + radio # Posición X del centro de la bola justo al tocar nuestra pala
+        objetivo_y = alto / 2.0  # Si la bola no viene hacia nosotros, volvemos al centro del campo
 
         if vx < 0.0:
-            x = float(state["ball_x"])
-            y = float(state["ball_y"])
-            t = (plano_x - x) / vx
+            x = float(state["ball_x"]) # Posición X actual de la bola
+            y = float(state["ball_y"]) # Posición Y actual de la bola
+            t = (plano_x - x) / vx # Ticks que faltan para que la bola llegue a nuestro plano X (vx < 0 => t > 0)
             if t >= 0.0:
-                y_desplegada = y + vy * t + ay * t * (t + 1.0) / 2.0
-                y_cruce = plegar(y_desplegada, radio, alto)
-                rapidez_actual = math.hypot(vx, vy)
-                objetivo_y = self._elegir_golpe(y_cruce, t, rapidez_actual, state)
+                y_desplegada = y + vy * t + ay * t * (t + 1.0) / 2.0 # Altura de la bola en el tiempo t sin considerar rebotes
+                y_cruce = plegar(y_desplegada, radio, alto) # Altura real de la bola en el plano X tras considerar rebotes
+                rapidez_actual = math.hypot(vx, vy) # Rapidez actual de la bola (magnitud del vector velocidad)
+                objetivo_y = self._elegir_golpe(y_cruce, t, rapidez_actual, state) # Calcula la posición de pala más difícil para el rival tras el cruce
 
-        return objetivo_y
+        return objetivo_y # Altura Y final a la que queremos apuntar con nuestra pala
 
     def decide(self, state: dict[str, Any]) -> str:
         """Devuelve ``"UP"``, ``"DOWN"`` o ``"STAY"`` para este tick.
@@ -176,34 +171,32 @@ class Bot:
         Returns:
             Comando de movimiento de la raqueta.
         """
-        field = state["field"]
-        alto = float(field["height"])
-        margen = float(field["paddle_speed"]) / 2.0
+        field = state["field"] # Datos del campo de juego
+        alto = float(field["height"]) # Altura del campo
+        margen = float(field["paddle_speed"]) / 2.0 # Pequeño margen para no oscilar si ya estamos casi en el sitio
 
         if state["state"] != "playing":
-            self._reiniciar_vuelo()
-            self.prev_hits = None
-            diff = (alto / 2.0) - float(state["my_paddle_y"])
+            self._reiniciar_vuelo() # Limpia la memoria de trayectorias cuando no se está jugando activamente
+            self.prev_hits = None # Reinicia también el contador de golpes del intercambio
+            diff = (alto / 2.0) - float(state["my_paddle_y"]) # Distancia vertical hasta el centro del campo
             if diff > margen:
-                return "DOWN"
+                return "DOWN" # Baja hacia el centro si estamos por encima
             if diff < -margen:
-                return "UP"
-            return "STAY"
+                return "UP" # Sube hacia el centro si estamos por debajo
+            return "STAY" # Se queda quieto si ya está centrado
 
-        hits = int(state["rally_hits"])
+        hits = int(state["rally_hits"]) # Número actual de golpes del intercambio
         if hits != self.prev_hits:
-            self._reiniciar_vuelo()
-        self.prev_hits = hits
+            self._reiniciar_vuelo() # Reinicia la memoria de trayectorias si hubo un golpe nuevo en el intercambio
+        self.prev_hits = hits # Guarda el contador de golpes actual para el siguiente tick
 
-        vx, vy, ay = self._estimar_cinematica(
-            float(state["ball_x"]), float(state["ball_y"]), field
-        )
-        objetivo_y = self._calcular_objetivo(state, vx, vy, ay)
-        diff = objetivo_y - float(state["my_paddle_y"])
+        vx, vy, ay = self._estimar_cinematica(float(state["ball_x"]), float(state["ball_y"]), field) # Estima velocidades y efecto de la bola en este tick
+        objetivo_y = self._calcular_objetivo(state, vx, vy, ay) # Calcula a qué altura debe ir la pala
+        diff = objetivo_y - float(state["my_paddle_y"]) # Diferencia entre donde queremos estar y donde estamos
 
         if diff > margen:
-            return "DOWN"
+            return "DOWN" # Si el objetivo está más abajo (y crece hacia abajo), baja
         if diff < -margen:
-            return "UP"
-        return "STAY"
+            return "UP" # Si el objetivo está más arriba, sube
+        return "STAY" # Si está dentro del margen, no se mueve
 
