@@ -52,11 +52,9 @@ def test_saque_vuelve_al_centro():
 
     # Si está arriba, debe bajar hacia el centro
     estado["my_paddle_y"] = 100.0
-    assert bot.decide(estado) == "DOWN"
-    # Si está abajo, debe subir hacia el centro
+    assert bot.decide(estado) == "DOWN" # Si está arriba, debe bajar hacia el centro
     estado["my_paddle_y"] = alto - 100.0
-    assert bot.decide(estado) == "UP"
-    # Si ya está en el centro, se queda quieto
+    assert bot.decide(estado) == "UP" # Si está abajo, debe subir hacia el centro
     estado["my_paddle_y"] = alto / 2.0
     assert bot.decide(estado) == "STAY"
 
@@ -88,9 +86,7 @@ def test_prediccion_coincide_con_el_motor():
             vy = mi_bot.prev_vy
             if vx < 0.0 and float(estado["ball_x"]) > plano_x + 80.0:
                 t = (plano_x - float(estado["ball_x"])) / vx
-                y_desp = (
-                    float(estado["ball_y"]) + vy * t + mi_bot.ay * t * (t + 1.0) / 2.0
-                )
+                y_desp = ( float(estado["ball_y"]) + vy * t + mi_bot.ay * t * (t + 1.0) / 2.0)
                 prediccion = plegar(y_desp, radio, alto)
         elif estado["state"] != "playing":
             prediccion = None
