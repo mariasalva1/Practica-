@@ -52,15 +52,15 @@ def _():
 
     El **motor** es `src/pong/pong_engine.py`, el módulo que simula el juego. Las reglas completas del juego están en la especificación, en la web de la asignatura.
 
-    - La partida que se analiza es la de la variable `PARTIDA`, en la primera celda del notebook (la de las importaciones). Por defecto es `notebook/ejemplo.json` (Hard contra Medium). Puedes cambiarla por la ruta de cualquier registro JSON, absoluta o relativa a la raíz del repositorio, por ejemplo `PARTIDA = Path("partidas/partida_7.json")`.
-    - Debes completar las funciones que se te indican (marcadas con `raise NotImplementedError`).
-    - Otras funciones que debes emplear ya están escritas en el módulo `pong.analisis` (**fichero `src/pong/analisis.py`, que no puedes cambiar**) y debes utilizarlas tal como están donde ellas aparecen. **No debes cambiar nada de esas llamadas preestablecidas: los nombres, los parámetros y lo que devuelve cada función forman parte de la evaluación.**
-    - La clase `Datos` y las funciones de apoyo `filas_vuelo` y `figura_sin_datos` aparecen también en el módulo `pong.analisis`.
-    - Cada figura debe llevar título, ejes con nombre y unidades, y ser del **tipo de gráfico** que se indica en su enunciado. En `notebook/ejemplo.html` tienes este mismo enunciado con las figuras de la solución dibujadas con la partida de ejemplo: compara las tuyas con ellas.
-    - **Las funciones de lectura y limpieza (L1–L4) son obligatorias y lo primero que debes hacer:** con ellas se carga la partida, y sin ellas no se dibuja ninguna figura. Además, `cargar` comprueba que lo que devuelven es coherente y, si encuentra alguna inconsistencia, no carga la partida y lo indica en lugar de las figuras.
-    - **L1–L4 son un requisito del notebook: si con la partida del profesor, o con alguna de las de sus tests (normales, con nulo, con abandono o cortadas por tiempo), alguna de L1–L4 falla o `cargar` no carga la partida, el notebook se califica con 0** (el notebook debe funcionar con cualquier partida). Compruébalo antes de entregar con `uv run pytest tests/test_notebook.py`, que carga con tus funciones `notebook/ejemplo.json` y las partidas raras de `notebook/raras/` (abandono, con nulo y cortada por tiempo), y analizándolas aquí con `PARTIDA`. Superar ese test no garantiza los 0,4 puntos de L1–L4, que se corrigen con tests propios del profesor.
-    - Con la partida cargada, mientras una función de los apartados siguientes esté por hacer o falle, su figura lo indica en su lugar y el resto del notebook sigue funcionando.
-    - El profesor ejecutará tu notebook con otra partida, que no has visto, dada en la línea de órdenes (`-- --registro <ruta>`, que sustituye a `PARTIDA`). Tu notebook tiene que funcionar con cualquier partida, también con las raras: abandono, corte por tiempo, un bot sin puntos o partidas con nulos.
+- La partida que se analiza es la de la variable `PARTIDA`, en la primera celda del notebook (la de las importaciones). Por defecto es `notebook/ejemplo.json` (Hard contra Medium). Puedes cambiarla por la ruta de cualquier registro JSON, absoluta o relativa a la raíz del repositorio, por ejemplo `PARTIDA = Path("partidas/partida_7.json")`.
+- Debes completar las funciones que se te indican (marcadas con `raise NotImplementedError`).
+- Otras funciones que debes emplear ya están escritas en el módulo `pong.analisis` (**fichero `src/pong/analisis.py`, que no puedes cambiar**) y debes utilizarlas tal como están donde ellas aparecen. **No debes cambiar nada de esas llamadas preestablecidas: los nombres, los parámetros y lo que devuelve cada función forman parte de la evaluación.**
+- La clase `Datos` y las funciones de apoyo `filas_vuelo` y `figura_sin_datos` aparecen también en el módulo `pong.analisis`.
+- Cada figura debe llevar título, ejes con nombre y unidades, y ser del **tipo de gráfico** que se indica en su enunciado. En `notebook/ejemplo.html` tienes este mismo enunciado con las figuras de la solución dibujadas con la partida de ejemplo: compara las tuyas con ellas.
+- **Las funciones de lectura y limpieza (L1–L4) son obligatorias y lo primero que debes hacer:** con ellas se carga la partida, y sin ellas no se dibuja ninguna figura. Además, `cargar` comprueba que lo que devuelven es coherente y, si encuentra alguna inconsistencia, no carga la partida y lo indica en lugar de las figuras.
+- **L1–L4 son un requisito del notebook: si con la partida del profesor, o con alguna de las de sus tests (normales, con nulo, con abandono o cortadas por tiempo), alguna de L1–L4 falla o `cargar` no carga la partida, el notebook se califica con 0** (el notebook debe funcionar con cualquier partida). Compruébalo antes de entregar con `uv run pytest tests/test_notebook.py`, que carga con tus funciones `notebook/ejemplo.json` y las partidas raras de `notebook/raras/` (abandono, con nulo y cortada por tiempo), y analizándolas aquí con `PARTIDA`. Superar ese test no garantiza los 0,4 puntos de L1–L4, que se corrigen con tests propios del profesor.
+- Con la partida cargada, mientras una función de los apartados siguientes esté por hacer o falle, su figura lo indica en su lugar y el resto del notebook sigue funcionando.
+- El profesor ejecutará tu notebook con otra partida, que no has visto, dada en la línea de órdenes (`-- --registro <ruta>`, que sustituye a `PARTIDA`). Tu notebook tiene que funcionar con cualquier partida, también con las raras: abandono, corte por tiempo, un bot sin puntos o partidas con nulos.
 
     **Puntuación** (4,5 puntos): una base de 3 puntos (lectura y limpieza de datos, L1–L4, 0,4; P1–P4, 0,4 cada una; S1, S2, S5 y S7, 0,25 cada una) y una ampliación de 1,5 puntos (S3, 0,5; S6, 0,4; S4, 0,3; S8, 0,3).
     """)
@@ -95,12 +95,12 @@ def _():
 
     donde
 
-    - **`semilla`:** semilla de la partida.
-    - **`bots`:** nombre del bot de cada lado. Las figuras lo usan en títulos y leyendas a través de `d.nombre("left")`.
-    - **`sets`:** sets ganados por cada lado.
-    - **`resultado`:** quién ganó la partida: `"left"`, `"right"` o `"draw"` (empate técnico).
-    - **`abandono`:** el lado cuyo bot no pudo construirse, o `None`.
-    - **`tiempo_excedido`:** el lado cuyo bot superó el tiempo medio y perdió la partida por corte, o `None`.
+- **`semilla`:** semilla de la partida.
+- **`bots`:** nombre del bot de cada lado. Las figuras lo usan en títulos y leyendas a través de `d.nombre("left")`.
+- **`sets`:** sets ganados por cada lado.
+- **`resultado`:** quién ganó la partida: `"left"`, `"right"` o `"draw"` (empate técnico).
+- **`abandono`:** el lado cuyo bot no pudo construirse, o `None`.
+- **`tiempo_excedido`:** el lado cuyo bot superó el tiempo medio y perdió la partida por corte, o `None`.
 
     Con la partida de ejemplo las primeras filas de `intercambios` son:
 
@@ -113,12 +113,12 @@ def _():
 
     donde
 
-    - **`intercambio`:** número de orden (1, 2, …), que añade L1.
-    - **`start_tick`:** primer tick del intercambio, que empieza con la pausa del saque.
-    - **`end_tick`:** tick en el que se decide el punto o se declara el nulo.
-    - **`hits`:** golpes de raqueta en el intercambio.
-    - **`outcome`:** `"point"` si terminó en punto, `"let"` si fue nulo.
-    - **`winner`:** quién ganó el punto (`"left"` o `"right"`), `None` si fue nulo.
+- **`intercambio`:** número de orden (1, 2, …), que añade L1.
+- **`start_tick`:** primer tick del intercambio, que empieza con la pausa del saque.
+- **`end_tick`:** tick en el que se decide el punto o se declara el nulo.
+- **`hits`:** golpes de raqueta en el intercambio.
+- **`outcome`:** `"point"` si terminó en punto, `"let"` si fue nulo.
+- **`winner`:** quién ganó el punto (`"left"` o `"right"`), `None` si fue nulo.
     """)
     return
 
@@ -195,8 +195,8 @@ def _():
 
     La función `limpiar(ticks, intercambios)` devuelve un `DataFrame`, `juego`, con las filas de `ticks` cuyo `state` es `"playing"`, y les añade dos columnas:
 
-    - **`intercambio`:** el número del intercambio cuyo intervalo [`start_tick`, `end_tick`] contiene el tick;
-    - **`nulo`:** `True` si ese intercambio terminó en nulo y `False` si terminó en punto.
+- **`intercambio`:** el número del intercambio cuyo intervalo [`start_tick`, `end_tick`] contiene el tick;
+- **`nulo`:** `True` si ese intercambio terminó en nulo y `False` si terminó en punto.
 
     Las filas que no caen en ningún intercambio (por ejemplo, el final de una partida cortada por tiempo) se descartan. El índice se renumera desde 0.
 
@@ -259,13 +259,13 @@ def _():
 
     donde
 
-    - **`vuelo`:** número de orden (0, 1, …), en orden de tick.
-    - **`intercambio`:** intercambio al que pertenece.
-    - **`golpes`:** el `rally_hits` de sus filas (golpes dados antes del vuelo).
-    - **`tick_ini`**, **`tick_fin`:** primer y último tick del vuelo.
-    - **`n_ticks`:** número de filas del vuelo.
-    - **`receptor`:** hacia dónde va la bola: `"left"` si va hacia la izquierda, `"right"` si va hacia la derecha. Si el vuelo tiene un solo tick, va hacia la raqueta más lejana.
-    - **`final`:** `"golpe"` si le sigue otro vuelo del mismo intercambio, `"nulo"` si es el último de un intercambio nulo y `"fallo"` si es el último de un intercambio que terminó en punto.
+- **`vuelo`:** número de orden (0, 1, …), en orden de tick.
+- **`intercambio`:** intercambio al que pertenece.
+- **`golpes`:** el `rally_hits` de sus filas (golpes dados antes del vuelo).
+- **`tick_ini`**, **`tick_fin`:** primer y último tick del vuelo.
+- **`n_ticks`:** número de filas del vuelo.
+- **`receptor`:** hacia dónde va la bola: `"left"` si va hacia la izquierda, `"right"` si va hacia la derecha. Si el vuelo tiene un solo tick, va hacia la raqueta más lejana.
+- **`final`:** `"golpe"` si le sigue otro vuelo del mismo intercambio, `"nulo"` si es el último de un intercambio nulo y `"fallo"` si es el último de un intercambio que terminó en punto.
     """)
     return
 
@@ -317,21 +317,21 @@ def _():
 
     Antes de cargarla, `cargar` comprueba que lo que devuelven tus funciones es coherente (la función `comprobar_coherencia` del módulo `pong.analisis`). Si alguna comprobación falla, **no se carga la partida**: el resumen y todas las figuras muestran qué comprobación ha fallado, y tienes que corregir L1–L4. Comprueba que:
 
-    - `meta` tiene las claves pedidas y `intercambios`, `ticks`, `juego` y `vuelos` tienen las columnas pedidas, con esos nombres y en ese orden;
-    - no hay valores nulos en `juego`, todas sus filas son `playing` y sus ticks son consecutivos dentro de cada intercambio;
-    - los intercambios de `juego` y de `vuelos` son los mismos y están en `intercambios`;
-    - cada intercambio terminado en punto tiene `hits + 1` vuelos y su mayor `rally_hits` es `hits`; cada nulo (se declara en el mismo tick del golpe número 100) tiene `hits` vuelos y su mayor `rally_hits` es `hits − 1`;
-    - los intercambios terminados en punto tienen ganador y los nulos no;
-    - los receptores de vuelos consecutivos de un intercambio se alternan.
+- `meta` tiene las claves pedidas y `intercambios`, `ticks`, `juego` y `vuelos` tienen las columnas pedidas, con esos nombres y en ese orden;
+- no hay valores nulos en `juego`, todas sus filas son `playing` y sus ticks son consecutivos dentro de cada intercambio;
+- los intercambios de `juego` y de `vuelos` son los mismos y están en `intercambios`;
+- cada intercambio terminado en punto tiene `hits + 1` vuelos y su mayor `rally_hits` es `hits`; cada nulo (se declara en el mismo tick del golpe número 100) tiene `hits` vuelos y su mayor `rally_hits` es `hits − 1`;
+- los intercambios terminados en punto tienen ganador y los nulos no;
+- los receptores de vuelos consecutivos de un intercambio se alternan.
 
     Lo que contiene `d`:
 
-    - **`d.meta`** y **`d.intercambios`:** lo que devuelve L1.
-    - **`d.ticks`**, **`d.juego`** y **`d.vuelos`:** lo que devuelven L2, L3 y L4.
-    - **`d.verdad`:** la «verdad» del motor, que los bots no ven: una fila por tick (la fila `t` es el tick `t`) con las columnas `tick`, `ball_vx`, `ball_vy`, `ball_ay` y `ball_speed`. Se usa en P4.
-    - **`d.nombre(lado)`:** nombre del bot de un lado (`"left"` o `"right"`).
-    - **`filas_vuelo(d, v)`:** las filas de `d.juego` de un vuelo `v` (una fila de `d.vuelos`, por ejemplo de `d.vuelos.itertuples()`). Por ejemplo, las ordenadas del vuelo son `d.juego["ball_y"].to_numpy()[filas_vuelo(d, v)]`.
-    - **`figura_sin_datos(titulo)`:** devuélvela cuando una figura no tenga datos que dibujar en la partida (por ejemplo, en un abandono).
+- **`d.meta`** y **`d.intercambios`:** lo que devuelve L1.
+- **`d.ticks`**, **`d.juego`** y **`d.vuelos`:** lo que devuelven L2, L3 y L4.
+- **`d.verdad`:** la «verdad» del motor, que los bots no ven: una fila por tick (la fila `t` es el tick `t`) con las columnas `tick`, `ball_vx`, `ball_vy`, `ball_ay` y `ball_speed`. Se usa en P4.
+- **`d.nombre(lado)`:** nombre del bot de un lado (`"left"` o `"right"`).
+- **`filas_vuelo(d, v)`:** las filas de `d.juego` de un vuelo `v` (una fila de `d.vuelos`, por ejemplo de `d.vuelos.itertuples()`). Por ejemplo, las ordenadas del vuelo son `d.juego["ball_y"].to_numpy()[filas_vuelo(d, v)]`.
+- **`figura_sin_datos(titulo)`:** devuélvela cuando una figura no tenga datos que dibujar en la partida (por ejemplo, en un abandono).
     """)
     return
 
@@ -376,7 +376,7 @@ def _():
 @app.function
 def v0_y_a(y: np.ndarray) -> tuple[float, float]:
     """Estima (v0, a) con las tres primeras observaciones de un vuelo. Devuelve (nan, nan) si hay menos de tres observaciones."""
-    
+
     if len(y) < 3:
         return math.nan, math.nan
 
@@ -421,11 +421,11 @@ def _():
 
     Para cada vuelo con tres o más ticks, estima $v_{y,0}$ y $a_{y,0}$ con `v0_y_a` y calcula los residuos $\Delta y_n - (v_{y,0} + n\,a_{y,0})$ en sus ticks válidos, con $\Delta y_n = y_n - y_{n-1}$. Devuelve un `DataFrame` con una fila por tick válido y las columnas:
 
-    - **`vuelo`**, **`n`**;
-    - **`dy`:** $\Delta y_n$ medida;
-    - **`modelo`:** $v_{y,0} + n\,a_{y,0}$;
-    - **`residuo`:** `dy − modelo`;
-    - **`rebote_inicial`:** `True` en todas las filas de un vuelo cuyo residuo máximo en valor absoluto supera 1e-6. Son vuelos con un rebote en sus tres primeras observaciones: `v0_y_a` los estima mal y se resuelven en P2. Un vuelo así puede no marcarse si el modelo (erróneo) predice el contacto con la pared enseguida: entonces sus ticks válidos son muy pocos y sus residuos, nulos.
+- **`vuelo`**, **`n`**;
+- **`dy`:** $\Delta y_n$ medida;
+- **`modelo`:** $v_{y,0} + n\,a_{y,0}$;
+- **`residuo`:** `dy − modelo`;
+- **`rebote_inicial`:** `True` en todas las filas de un vuelo cuyo residuo máximo en valor absoluto supera 1e-6. Son vuelos con un rebote en sus tres primeras observaciones: `v0_y_a` los estima mal y se resuelven en P2. Un vuelo así puede no marcarse si el modelo (erróneo) predice el contacto con la pared enseguida: entonces sus ticks válidos son muy pocos y sus residuos, nulos.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
@@ -439,6 +439,62 @@ def _():
     return
 
 
+@app.cell
+def _():
+    def residuos_p1(d: Datos) -> pd.DataFrame:
+        """Calcula los residuos dy - modelo en los ticks validos de cada vuelo."""
+        columnas = ["vuelo", "n", "dy", "modelo", "residuo", "rebote_inicial"]
+        todos_y = d.juego["ball_y"].to_numpy()
+        filas_salida = []
+
+        for idx_vuelo in range(len(d.vuelos)):
+            v = d.vuelos.iloc[idx_vuelo]
+            if int(v["n_ticks"]) < 3:
+                continue
+
+            indices = filas_vuelo(d, v)
+            y = todos_y[indices]
+            v0, a = v0_y_a(y)
+            if math.isnan(v0) or math.isnan(a):
+                continue
+
+            validos = ticks_validos(float(y[0]), v0, a, len(y))
+            dy_med = np.diff(y)
+            ns = np.arange(1, len(y), dtype=float)
+            modelos = v0 + ns * a
+            residuos = dy_med - modelos
+
+            max_res = 0.0
+            for i in range(1, len(y)):
+                if validos[i]:
+                    val_abs = abs(float(residuos[i - 1]))
+                    if val_abs > max_res:
+                        max_res = val_abs
+
+            reb_ini = max_res > 1e-6
+            num_vuelo = int(v["vuelo"])
+
+            for i in range(1, len(y)):
+                if validos[i]:
+                    filas_salida.append(
+                        {
+                            "vuelo": num_vuelo,
+                            "n": int(i),
+                            "dy": float(dy_med[i - 1]),
+                            "modelo": float(modelos[i - 1]),
+                            "residuo": float(residuos[i - 1]),
+                            "rebote_inicial": reb_ini,
+                        }
+                    )
+
+        if len(filas_salida) == 0:
+            return pd.DataFrame(columns=columnas)
+
+        return pd.DataFrame(filas_salida)[columnas]
+
+    return (residuos_p1,)
+
+
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
@@ -446,8 +502,8 @@ def _():
 
     Figura con dos paneles, uno junto al otro:
 
-    - **Izquierda:** $\Delta y_n$ medida y el modelo $v_{y,0} + n\,a_{y,0}$ frente a $n$ en un vuelo con rebotes: el más largo de los que tienen algún rebote y no tienen rebote inicial (según `comprobar_p2`, de P2), preferiblemente con efecto ($a_{y,0} \neq 0$). Marca los rebotes con líneas verticales discontinuas.
-    - **Derecha:** el residuo $|\Delta y_n - (v_{y,0} + n\,a_{y,0})|$ frente a $n$ en todos los ticks válidos de los vuelos sin rebote inicial, con el eje vertical en escala logarítmica. Los residuos nulos no se pueden dibujar en escala logarítmica: dibújalos en 1e-16.
+- **Izquierda:** $\Delta y_n$ medida y el modelo $v_{y,0} + n\,a_{y,0}$ frente a $n$ en un vuelo con rebotes: el más largo de los que tienen algún rebote y no tienen rebote inicial (según `comprobar_p2`, de P2), preferiblemente con efecto ($a_{y,0} \neq 0$). Marca los rebotes con líneas verticales discontinuas.
+- **Derecha:** el residuo $|\Delta y_n - (v_{y,0} + n\,a_{y,0})|$ frente a $n$ en todos los ticks válidos de los vuelos sin rebote inicial, con el eje vertical en escala logarítmica. Los residuos nulos no se pueden dibujar en escala logarítmica: dibújalos en 1e-16.
 
     **Tipo de gráfico:** izquierda, puntos (medida) y línea (modelo) con líneas verticales; derecha, diagrama de dispersión con escala logarítmica en el eje vertical.
     """)
@@ -561,9 +617,9 @@ def _():
 
     Devuelve `(Y, v0, a)`: la ordenada desplegada $Y$ de un vuelo (un array de su misma longitud) y sus $v_{y,0}$ y $a_{y,0}$. Si hay un rebote en las tres primeras observaciones, hay que reflejarlas antes de estimar $v_{y,0}$ y $a_{y,0}$: $Y = 2R - y$ en la pared de abajo ($y < H/2$) y $Y = 2(H - R) - y$ en la de arriba. De los desdobles posibles, en este orden,
 
-    1. ninguno,
-    2. reflejar la tercera observación,
-    3. reflejar la segunda y la tercera,
+1. ninguno,
+2. reflejar la tercera observación,
+3. reflejar la segunda y la tercera,
 
     se elige el primero con el que $F(Y) = y$ en todo el vuelo (con tolerancia 1e-6). Si el vuelo tiene menos de tres observaciones o ningún desdoble lo cumple, devuelve un array de `nan` de la misma longitud y `v0` y `a` iguales a `nan`.
 
@@ -611,8 +667,6 @@ def _():
                 return Y, v0, a
 
         return vacio_y, math.nan, math.nan
-    
-        return desplegar
 
     return (desplegar,)
 
@@ -656,12 +710,12 @@ def _():
 
     Devuelve un `DataFrame` con una fila por cada vuelo con tres o más ticks que se puede desplegar (`desplegar` no da `nan`) y las columnas:
 
-    - **`vuelo`**, **`n_ticks`**;
-    - **`error_plegado`:** máximo de $|F(Y) - y|$ en el vuelo;
-    - **`v0`**, **`a`:** los de `desplegar`;
-    - **`y0_mc`**, **`v0_mc`**, **`a_mc`:** los de `ajuste_mc`;
-    - **`rebotes`:** número de veces que $Y$ cruza una frontera $R + kL$ ($k$ entero), es decir, número de cambios de $\lfloor (Y - R)/L \rfloor$;
-    - **`rebote_inicial`:** `True` si hubo que reflejar alguna de las tres primeras observaciones.
+- **`vuelo`**, **`n_ticks`**;
+- **`error_plegado`:** máximo de $|F(Y) - y|$ en el vuelo;
+- **`v0`**, **`a`:** los de `desplegar`;
+- **`y0_mc`**, **`v0_mc`**, **`a_mc`:** los de `ajuste_mc`;
+- **`rebotes`:** número de veces que $Y$ cruza una frontera $R + kL$ ($k$ entero), es decir, número de cambios de $\lfloor (Y - R)/L \rfloor$;
+- **`rebote_inicial`:** `True` si hubo que reflejar alguna de las tres primeras observaciones.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son (redondeadas):
 
@@ -676,77 +730,74 @@ def _():
 
 
 @app.cell
-def _():
-    def _(desplegar):
-        def comprobar_p2(d: Datos) -> pd.DataFrame:
-            """Devuelve una fila por vuelo desplegable de 3 o mas ticks."""
-            columnas = [
-                "vuelo",
-                "n_ticks",
-                "error_plegado",
-                "v0",
-                "a",
-                "y0_mc",
-                "v0_mc",
-                "a_mc",
-                "rebotes",
-                "rebote_inicial",
-            ]
-            registros = []
-            todos_y = d.juego["ball_y"].to_numpy()
+def _(desplegar):
+    def comprobar_p2(d: Datos) -> pd.DataFrame:
+        """Devuelve una fila por vuelo desplegable de 3 o mas ticks."""
+        columnas = [
+            "vuelo",
+            "n_ticks",
+            "error_plegado",
+            "v0",
+            "a",
+            "y0_mc",
+            "v0_mc",
+            "a_mc",
+            "rebotes",
+            "rebote_inicial",
+        ]
+        registros = []
+        todos_y = d.juego["ball_y"].to_numpy()
 
-            for idx_vuelo in range(len(d.vuelos)):
-                v = d.vuelos.iloc[idx_vuelo]
-                if int(v["n_ticks"]) < 3:
-                    continue
+        for idx_vuelo in range(len(d.vuelos)):
+            v = d.vuelos.iloc[idx_vuelo]
+            if int(v["n_ticks"]) < 3:
+                continue
 
-                indices = filas_vuelo(d, v)
-                y = todos_y[indices]
-                Y, v0, a = desplegar(y)
+            indices = filas_vuelo(d, v)
+            y = todos_y[indices]
+            Y, v0, a = desplegar(y)
 
-                if math.isnan(v0):
-                    continue
+            if math.isnan(v0):
+                continue
 
-                y0_mc, v0_mc, a_mc = ajuste_mc(Y)
+            y0_mc, v0_mc, a_mc = ajuste_mc(Y)
 
-                rebotes = 0
-                for i in range(1, len(Y)):
-                    franja_anterior = math.floor((float(Y[i - 1]) - R) / L)
-                    franja_actual = math.floor((float(Y[i]) - R) / L)
-                    if franja_actual != franja_anterior:
-                        rebotes = rebotes + 1
+            rebotes = 0
+            for i in range(1, len(Y)):
+                franja_anterior = math.floor((float(Y[i - 1]) - R) / L)
+                franja_actual = math.floor((float(Y[i]) - R) / L)
+                if franja_actual != franja_anterior:
+                    rebotes = rebotes + 1
 
-                rebote_ini = False
-                for i in range(3):
-                    if abs(float(Y[i]) - float(y[i])) > 1e-9:
-                        rebote_ini = True
-                        break
+            rebote_ini = False
+            for i in range(3):
+                if abs(float(Y[i]) - float(y[i])) > 1e-9:
+                    rebote_ini = True
+                    break
 
-                error_plegado = float(np.max(np.abs(plegar(Y) - y)))
+            error_plegado = float(np.max(np.abs(plegar(Y) - y)))
 
-                registros.append(
-                    {
-                        "vuelo": int(v["vuelo"]),
-                        "n_ticks": int(v["n_ticks"]),
-                        "error_plegado": error_plegado,
-                        "v0": v0,
-                        "a": a,
-                        "y0_mc": y0_mc,
-                        "v0_mc": v0_mc,
-                        "a_mc": a_mc,
-                        "rebotes": rebotes,
-                        "rebote_inicial": rebote_ini,
-                    }
-                )
+            registros.append(
+                {
+                    "vuelo": int(v["vuelo"]),
+                    "n_ticks": int(v["n_ticks"]),
+                    "error_plegado": error_plegado,
+                    "v0": v0,
+                    "a": a,
+                    "y0_mc": y0_mc,
+                    "v0_mc": v0_mc,
+                    "a_mc": a_mc,
+                    "rebotes": rebotes,
+                    "rebote_inicial": rebote_ini,
+                }
+            )
 
-            if len(registros) == 0:
-                return pd.DataFrame(columns=columnas)
+        if len(registros) == 0:
+            return pd.DataFrame(columns=columnas)
 
-            return pd.DataFrame(registros)[columnas]
+        return pd.DataFrame(registros)[columnas]
 
-        return (comprobar_p2,)
-
-    return
+    return (comprobar_p2,)
 
 
 @app.cell(hide_code=True)
@@ -891,13 +942,13 @@ def _():
 
     Devuelve un `DataFrame` con una fila por cada vuelo que termina en golpe o fallo y se puede desplegar, con las columnas:
 
-    - **`vuelo`**, **`receptor`**, **`final`:** las de `d.vuelos`;
-    - **`tick_cruce`:** `tick_ini` + $n^*$;
-    - **`y_pred`:** $y^*$;
-    - **`y_reg`:** la ordenada de impacto registrada, la `ball_y` de la primera fila del vuelo siguiente si hay golpe; `nan` si hay fallo;
-    - **`p`:** la raqueta del receptor en la fila `tick_cruce` de `d.ticks` (`nan` si no existe);
-    - **`golpe_pred`:** $|y^* - p| \le 46$;
-    - **`s`:** la velocidad de intercambio, $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$, con $v_{x,0} = x_1 - x_0$.
+- **`vuelo`**, **`receptor`**, **`final`:** las de `d.vuelos`;
+- **`tick_cruce`:** `tick_ini` + $n^*$;
+- **`y_pred`:** $y^*$;
+- **`y_reg`:** la ordenada de impacto registrada, la `ball_y` de la primera fila del vuelo siguiente si hay golpe; `nan` si hay fallo;
+- **`p`:** la raqueta del receptor en la fila `tick_cruce` de `d.ticks` (`nan` si no existe);
+- **`golpe_pred`:** $|y^* - p| \le 46$;
+- **`s`:** la velocidad de intercambio, $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$, con $v_{x,0} = x_1 - x_0$.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
@@ -1018,8 +1069,8 @@ def _():
 
     Figura con dos paneles, uno junto al otro, con los vuelos que terminan en golpe:
 
-    - **Izquierda:** $y^*$ predicha frente a la registrada, con la diagonal $y^* = y$ como referencia.
-    - **Derecha:** histograma del error, $y^*$ predicha menos registrada (30 clases). Añade un texto con cuántos fallos cumplen $|y^* - p| > 46$, de cuántos.
+- **Izquierda:** $y^*$ predicha frente a la registrada, con la diagonal $y^* = y$ como referencia.
+- **Derecha:** histograma del error, $y^*$ predicha menos registrada (30 clases). Añade un texto con cuántos fallos cumplen $|y^* - p| > 46$, de cuántos.
 
     **Tipo de gráfico:** izquierda, diagrama de dispersión con una recta de referencia; derecha, histograma.
     """)
@@ -1156,7 +1207,7 @@ def _(desplegar):
 
         return pd.DataFrame(filas)[columnas]
 
-    return
+    return (velocidades,)
 
 
 @app.cell(hide_code=True)
@@ -1166,9 +1217,9 @@ def _():
 
     Lo que haría un bot en cada tick: estima $v_{y,n}$ y $a_{y,n}$, plegadas, en la **última** observación de `y` usando solo las últimas (como mucho tres). Devuelve `(vy, ay)`:
 
-    - con una observación, `(nan, nan)`;
-    - con dos, `vy` $= y_1 - y_0$ y `ay` $= 0$;
-    - con tres o más, toma las tres últimas y prueba los desdobles de `desplegar`, en el mismo orden; elige el primero que da $a_{y,0} \in \{-\kappa, 0, \kappa\}$ (con tolerancia 1e-9) y devuelve su última diferencia y su $a$, con el signo $(-1)^{k}$ de la última observación. Si ninguno lo cumple, `(nan, nan)`.
+- con una observación, `(nan, nan)`;
+- con dos, `vy` $= y_1 - y_0$ y `ay` $= 0$;
+- con tres o más, toma las tres últimas y prueba los desdobles de `desplegar`, en el mismo orden; elige el primero que da $a_{y,0} \in \{-\kappa, 0, \kappa\}$ (con tolerancia 1e-9) y devuelve su última diferencia y su $a$, con el signo $(-1)^{k}$ de la última observación. Si ninguno lo cumple, `(nan, nan)`.
 
     **Ejemplo:** `estimar_ultimas(np.array([300.0]))` devuelve `(nan, nan)`; `estimar_ultimas(np.array([300.0, 304.0]))`, `(4.0, 0.0)`; y `estimar_ultimas(np.array([300.0, 304.005, 308.015]))`, `(4.01, 0.005)`, salvo redondeo.
     """)
@@ -1387,9 +1438,9 @@ def _():
 
     **Ejemplos:**
 
-    - `intervalo_wilson(16, 27)` devuelve `(0.4073, 0.7549)`, aproximadamente: el que saca ganó 16 de los 27 puntos de la partida de ejemplo ($\hat p = 0{,}593$), pero los datos son compatibles con que no haya ventaja ($p = 0{,}5$).
-    - `intervalo_wilson(0, 365)` devuelve `(0.0, 0.0104)`: aunque no haya ningún fallo en 365 vuelos lentos, el intervalo admite hasta un 1 % de fallos (Wald daría $[0, 0]$).
-    - `intervalo_wilson(8, 117)` devuelve `(0.0351, 0.1291)`.
+- `intervalo_wilson(16, 27)` devuelve `(0.4073, 0.7549)`, aproximadamente: el que saca ganó 16 de los 27 puntos de la partida de ejemplo ($\hat p = 0{,}593$), pero los datos son compatibles con que no haya ventaja ($p = 0{,}5$).
+- `intervalo_wilson(0, 365)` devuelve `(0.0, 0.0104)`: aunque no haya ningún fallo en 365 vuelos lentos, el intervalo admite hasta un 1 % de fallos (Wald daría $[0, 0]$).
+- `intervalo_wilson(8, 117)` devuelve `(0.0351, 0.1291)`.
     """)
     return
 
@@ -1429,11 +1480,11 @@ def _():
 
     Devuelve un `DataFrame` con una fila por golpe entre dos vuelos desplegables del mismo intercambio (los usan S2 y S3), con las columnas:
 
-    - **`tick`:** el de la primera fila del vuelo nuevo;
-    - **`golpeador`:** `"left"` o `"right"`, el receptor del vuelo que termina;
-    - **`u`:** punto de impacto en la raqueta, $u = (y^* - p)/46$, con $y^*$ la `ball_y` de esa fila y $p$ la raqueta del golpeador en ella: $-1$ es el borde superior, $0$ el centro y $1$ el borde inferior;
-    - **`c`:** comando del golpeador en el tick anterior: $-1$ `UP`, $0$ `STAY` y $1$ `DOWN`;
-    - **`s_antes`**, **`s_despues`:** la velocidad de intercambio $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$ de los dos vuelos.
+- **`tick`:** el de la primera fila del vuelo nuevo;
+- **`golpeador`:** `"left"` o `"right"`, el receptor del vuelo que termina;
+- **`u`:** punto de impacto en la raqueta, $u = (y^* - p)/46$, con $y^*$ la `ball_y` de esa fila y $p$ la raqueta del golpeador en ella: $-1$ es el borde superior, $0$ el centro y $1$ el borde inferior;
+- **`c`:** comando del golpeador en el tick anterior: $-1$ `UP`, $0$ `STAY` y $1$ `DOWN`;
+- **`s_antes`**, **`s_despues`:** la velocidad de intercambio $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$ de los dos vuelos.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
@@ -1683,8 +1734,8 @@ def _():
 
     Figura con dos paneles, uno junto al otro:
 
-    - **Izquierda:** la razón $s_\text{después}/s_\text{antes}$ de cada golpe frente a $|u|$, con la recta ajustada por mínimos cuadrados (`np.polyfit` de grado 1), con su ecuación en la leyenda, y la recta teórica $1{,}05\,(1 + 0{,}05\,|u|)$, discontinua.
-    - **Derecha:** los residuos del ajuste frente a $|u|$.
+- **Izquierda:** la razón $s_\text{después}/s_\text{antes}$ de cada golpe frente a $|u|$, con la recta ajustada por mínimos cuadrados (`np.polyfit` de grado 1), con su ecuación en la leyenda, y la recta teórica $1{,}05\,(1 + 0{,}05\,|u|)$, discontinua.
+- **Derecha:** los residuos del ajuste frente a $|u|$.
 
     **Tipo de gráfico:** izquierda, diagrama de dispersión con dos rectas; derecha, diagrama de dispersión.
     """)
@@ -1747,12 +1798,12 @@ def _():
 
     Agrupa los vuelos de `comprobar_p3` (golpes y fallos de los dos bots) en `clases` intervalos de igual anchura de la velocidad `s`, con `pd.cut`. Devuelve un `DataFrame` con una fila por clase con al menos un vuelo y las columnas:
 
-    - **`clase`:** el intervalo;
-    - **`centro`:** su punto medio;
-    - **`n`:** número de vuelos;
-    - **`fallos`:** número de fallos;
-    - **`p`:** `fallos / n`;
-    - **`inferior`**, **`superior`:** el intervalo de Wilson del 95 %.
+- **`clase`:** el intervalo;
+- **`centro`:** su punto medio;
+- **`n`:** número de vuelos;
+- **`fallos`:** número de fallos;
+- **`p`:** `fallos / n`;
+- **`inferior`**, **`superior`:** el intervalo de Wilson del 95 %.
 
     **Ejemplo:** con la partida de ejemplo devuelve (redondeado):
 
@@ -2035,8 +2086,8 @@ def _():
 
     Figura con dos paneles, uno junto al otro:
 
-    - **Izquierda:** frecuencia relativa de cada comando (`UP`, `STAY` y `DOWN`) de cada bot en las filas de `d.juego`, con las barras de los dos bots agrupadas por comando y una leyenda.
-    - **Derecha:** distribución de la distancia recorrida por la raqueta de cada bot en cada vuelo (de `recorrido`), con la mediana marcada.
+- **Izquierda:** frecuencia relativa de cada comando (`UP`, `STAY` y `DOWN`) de cada bot en las filas de `d.juego`, con las barras de los dos bots agrupadas por comando y una leyenda.
+- **Derecha:** distribución de la distancia recorrida por la raqueta de cada bot en cada vuelo (de `recorrido`), con la mediana marcada.
 
     **Tipo de gráfico:** izquierda, diagrama de barras agrupadas; derecha, diagrama de violín.
     """)
@@ -2165,9 +2216,9 @@ def _():
 
     Una fila por punto (intercambio terminado en punto) con las columnas:
 
-    - **`tick`:** el `end_tick` del intercambio;
-    - **`diferencia`:** puntos acumulados en toda la partida por el bot de la izquierda menos los del de la derecha;
-    - **`fin_set`:** `True` si ese punto cierra un set, según `pe.set_won` aplicado al marcador del set (que vuelve a 0–0 al empezar el siguiente).
+- **`tick`:** el `end_tick` del intercambio;
+- **`diferencia`:** puntos acumulados en toda la partida por el bot de la izquierda menos los del de la derecha;
+- **`fin_set`:** `True` si ese punto cierra un set, según `pe.set_won` aplicado al marcador del set (que vuelve a 0–0 al empezar el siguiente).
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
