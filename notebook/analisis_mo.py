@@ -1,6 +1,13 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = [
+#     "marimo>=0.17.6",
+# ]
+# ///
+
 import marimo
 
-__generated_with = "0.25.0"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium", app_title="Análisis de una partida de Pong")
 
 with app.setup:
@@ -52,15 +59,15 @@ def _():
 
     El **motor** es `src/pong/pong_engine.py`, el módulo que simula el juego. Las reglas completas del juego están en la especificación, en la web de la asignatura.
 
-- La partida que se analiza es la de la variable `PARTIDA`, en la primera celda del notebook (la de las importaciones). Por defecto es `notebook/ejemplo.json` (Hard contra Medium). Puedes cambiarla por la ruta de cualquier registro JSON, absoluta o relativa a la raíz del repositorio, por ejemplo `PARTIDA = Path("partidas/partida_7.json")`.
-- Debes completar las funciones que se te indican (marcadas con `raise NotImplementedError`).
-- Otras funciones que debes emplear ya están escritas en el módulo `pong.analisis` (**fichero `src/pong/analisis.py`, que no puedes cambiar**) y debes utilizarlas tal como están donde ellas aparecen. **No debes cambiar nada de esas llamadas preestablecidas: los nombres, los parámetros y lo que devuelve cada función forman parte de la evaluación.**
-- La clase `Datos` y las funciones de apoyo `filas_vuelo` y `figura_sin_datos` aparecen también en el módulo `pong.analisis`.
-- Cada figura debe llevar título, ejes con nombre y unidades, y ser del **tipo de gráfico** que se indica en su enunciado. En `notebook/ejemplo.html` tienes este mismo enunciado con las figuras de la solución dibujadas con la partida de ejemplo: compara las tuyas con ellas.
-- **Las funciones de lectura y limpieza (L1–L4) son obligatorias y lo primero que debes hacer:** con ellas se carga la partida, y sin ellas no se dibuja ninguna figura. Además, `cargar` comprueba que lo que devuelven es coherente y, si encuentra alguna inconsistencia, no carga la partida y lo indica en lugar de las figuras.
-- **L1–L4 son un requisito del notebook: si con la partida del profesor, o con alguna de las de sus tests (normales, con nulo, con abandono o cortadas por tiempo), alguna de L1–L4 falla o `cargar` no carga la partida, el notebook se califica con 0** (el notebook debe funcionar con cualquier partida). Compruébalo antes de entregar con `uv run pytest tests/test_notebook.py`, que carga con tus funciones `notebook/ejemplo.json` y las partidas raras de `notebook/raras/` (abandono, con nulo y cortada por tiempo), y analizándolas aquí con `PARTIDA`. Superar ese test no garantiza los 0,4 puntos de L1–L4, que se corrigen con tests propios del profesor.
-- Con la partida cargada, mientras una función de los apartados siguientes esté por hacer o falle, su figura lo indica en su lugar y el resto del notebook sigue funcionando.
-- El profesor ejecutará tu notebook con otra partida, que no has visto, dada en la línea de órdenes (`-- --registro <ruta>`, que sustituye a `PARTIDA`). Tu notebook tiene que funcionar con cualquier partida, también con las raras: abandono, corte por tiempo, un bot sin puntos o partidas con nulos.
+    - La partida que se analiza es la de la variable `PARTIDA`, en la primera celda del notebook (la de las importaciones). Por defecto es `notebook/ejemplo.json` (Hard contra Medium). Puedes cambiarla por la ruta de cualquier registro JSON, absoluta o relativa a la raíz del repositorio, por ejemplo `PARTIDA = Path("partidas/partida_7.json")`.
+    - Debes completar las funciones que se te indican (marcadas con `raise NotImplementedError`).
+    - Otras funciones que debes emplear ya están escritas en el módulo `pong.analisis` (**fichero `src/pong/analisis.py`, que no puedes cambiar**) y debes utilizarlas tal como están donde ellas aparecen. **No debes cambiar nada de esas llamadas preestablecidas: los nombres, los parámetros y lo que devuelve cada función forman parte de la evaluación.**
+    - La clase `Datos` y las funciones de apoyo `filas_vuelo` y `figura_sin_datos` aparecen también en el módulo `pong.analisis`.
+    - Cada figura debe llevar título, ejes con nombre y unidades, y ser del **tipo de gráfico** que se indica en su enunciado. En `notebook/ejemplo.html` tienes este mismo enunciado con las figuras de la solución dibujadas con la partida de ejemplo: compara las tuyas con ellas.
+    - **Las funciones de lectura y limpieza (L1–L4) son obligatorias y lo primero que debes hacer:** con ellas se carga la partida, y sin ellas no se dibuja ninguna figura. Además, `cargar` comprueba que lo que devuelven es coherente y, si encuentra alguna inconsistencia, no carga la partida y lo indica en lugar de las figuras.
+    - **L1–L4 son un requisito del notebook: si con la partida del profesor, o con alguna de las de sus tests (normales, con nulo, con abandono o cortadas por tiempo), alguna de L1–L4 falla o `cargar` no carga la partida, el notebook se califica con 0** (el notebook debe funcionar con cualquier partida). Compruébalo antes de entregar con `uv run pytest tests/test_notebook.py`, que carga con tus funciones `notebook/ejemplo.json` y las partidas raras de `notebook/raras/` (abandono, con nulo y cortada por tiempo), y analizándolas aquí con `PARTIDA`. Superar ese test no garantiza los 0,4 puntos de L1–L4, que se corrigen con tests propios del profesor.
+    - Con la partida cargada, mientras una función de los apartados siguientes esté por hacer o falle, su figura lo indica en su lugar y el resto del notebook sigue funcionando.
+    - El profesor ejecutará tu notebook con otra partida, que no has visto, dada en la línea de órdenes (`-- --registro <ruta>`, que sustituye a `PARTIDA`). Tu notebook tiene que funcionar con cualquier partida, también con las raras: abandono, corte por tiempo, un bot sin puntos o partidas con nulos.
 
     **Puntuación** (4,5 puntos): una base de 3 puntos (lectura y limpieza de datos, L1–L4, 0,4; P1–P4, 0,4 cada una; S1, S2, S5 y S7, 0,25 cada una) y una ampliación de 1,5 puntos (S3, 0,5; S6, 0,4; S4, 0,3; S8, 0,3).
     """)
@@ -95,12 +102,12 @@ def _():
 
     donde
 
-- **`semilla`:** semilla de la partida.
-- **`bots`:** nombre del bot de cada lado. Las figuras lo usan en títulos y leyendas a través de `d.nombre("left")`.
-- **`sets`:** sets ganados por cada lado.
-- **`resultado`:** quién ganó la partida: `"left"`, `"right"` o `"draw"` (empate técnico).
-- **`abandono`:** el lado cuyo bot no pudo construirse, o `None`.
-- **`tiempo_excedido`:** el lado cuyo bot superó el tiempo medio y perdió la partida por corte, o `None`.
+    - **`semilla`:** semilla de la partida.
+    - **`bots`:** nombre del bot de cada lado. Las figuras lo usan en títulos y leyendas a través de `d.nombre("left")`.
+    - **`sets`:** sets ganados por cada lado.
+    - **`resultado`:** quién ganó la partida: `"left"`, `"right"` o `"draw"` (empate técnico).
+    - **`abandono`:** el lado cuyo bot no pudo construirse, o `None`.
+    - **`tiempo_excedido`:** el lado cuyo bot superó el tiempo medio y perdió la partida por corte, o `None`.
 
     Con la partida de ejemplo las primeras filas de `intercambios` son:
 
@@ -113,12 +120,12 @@ def _():
 
     donde
 
-- **`intercambio`:** número de orden (1, 2, …), que añade L1.
-- **`start_tick`:** primer tick del intercambio, que empieza con la pausa del saque.
-- **`end_tick`:** tick en el que se decide el punto o se declara el nulo.
-- **`hits`:** golpes de raqueta en el intercambio.
-- **`outcome`:** `"point"` si terminó en punto, `"let"` si fue nulo.
-- **`winner`:** quién ganó el punto (`"left"` o `"right"`), `None` si fue nulo.
+    - **`intercambio`:** número de orden (1, 2, …), que añade L1.
+    - **`start_tick`:** primer tick del intercambio, que empieza con la pausa del saque.
+    - **`end_tick`:** tick en el que se decide el punto o se declara el nulo.
+    - **`hits`:** golpes de raqueta en el intercambio.
+    - **`outcome`:** `"point"` si terminó en punto, `"let"` si fue nulo.
+    - **`winner`:** quién ganó el punto (`"left"` o `"right"`), `None` si fue nulo.
     """)
     return
 
@@ -126,25 +133,31 @@ def _():
 @app.function
 def leer_registro(ruta: Path) -> tuple[dict, pd.DataFrame]:
     """L1. Lee un registro JSON de partida."""
-    fichero = Path(ruta)
-    with fichero.open(encoding="utf-8") as f:
+    with Path(ruta).open(encoding="utf-8") as f:
         datos = json.load(f)
 
-    meta = {"semilla": datos["seed"],"bots": datos["bots"],"sets": datos["sets"],"resultado": datos["result"],"abandono": datos.get("abandono"), "tiempo_excedido": datos.get("tiempo_excedido"),}
+    meta = {
+        "semilla": datos["seed"],
+        "bots": datos["bots"],
+        "sets": datos["sets"],
+        "resultado": datos["result"],
+        "abandono": datos.get("abandono"),
+        "tiempo_excedido": datos.get("tiempo_excedido"),
+    }
 
     columnas = ["intercambio", "start_tick", "end_tick", "hits", "outcome", "winner"]
     rallies = datos.get("rallies", [])
-
     if len(rallies) == 0:
         vacio = pd.DataFrame(columns=columnas)
+        vacio["intercambio"] = vacio["intercambio"].astype("int64")
+        vacio["start_tick"] = vacio["start_tick"].astype("int64")
+        vacio["end_tick"] = vacio["end_tick"].astype("int64")
+        vacio["hits"] = vacio["hits"].astype("int64")
         return meta, vacio
 
-    tabla = pd.DataFrame(rallies)
-    numeros = []
-    for i in range(1, len(tabla) + 1):
-        numeros.append(i)
-    tabla["intercambio"] = numeros
-    return meta, tabla[columnas]
+    intercambios = pd.DataFrame(rallies)
+    intercambios.insert(0, "intercambio", range(1, len(intercambios) + 1))
+    return meta, intercambios[columnas]
 
 
 @app.cell(hide_code=True)
@@ -180,12 +193,23 @@ def _():
 @app.function
 def leer_ticks(ruta: Path) -> pd.DataFrame:
     """L2. Tabla de ticks de la partida (una fila por tick)."""
-    fichero = Path(ruta)
-    csv_ruta = Path(tempfile.gettempdir()) / (fichero.stem + ".csv")
-    csv_desde_json(fichero, csv_ruta)
+    ruta_path = Path(ruta)
+    destino = Path(tempfile.gettempdir()) / f"{ruta_path.stem}.csv"
+    csv_desde_json(ruta_path, destino)
 
-    tipos = {"tick": "int64","state": "category","ball_x": "float64","ball_y": "float64","p_left": "float64","p_right": "float64", "cmd_left": "category", "cmd_right": "category","server": "category","rally_hits": "int64"}
-    return pd.read_csv(csv_ruta, dtype=tipos)
+    tipos = {
+        "tick": "int64",
+        "state": "category",
+        "ball_x": "float64",
+        "ball_y": "float64",
+        "p_left": "float64",
+        "p_right": "float64",
+        "cmd_left": "category",
+        "cmd_right": "category",
+        "server": "category",
+        "rally_hits": "int64",
+    }
+    return pd.read_csv(destino, dtype=tipos)
 
 
 @app.cell(hide_code=True)
@@ -195,8 +219,8 @@ def _():
 
     La función `limpiar(ticks, intercambios)` devuelve un `DataFrame`, `juego`, con las filas de `ticks` cuyo `state` es `"playing"`, y les añade dos columnas:
 
-- **`intercambio`:** el número del intercambio cuyo intervalo [`start_tick`, `end_tick`] contiene el tick;
-- **`nulo`:** `True` si ese intercambio terminó en nulo y `False` si terminó en punto.
+    - **`intercambio`:** el número del intercambio cuyo intervalo [`start_tick`, `end_tick`] contiene el tick;
+    - **`nulo`:** `True` si ese intercambio terminó en nulo y `False` si terminó en punto.
 
     Las filas que no caen en ningún intercambio (por ejemplo, el final de una partida cortada por tiempo) se descartan. El índice se renumera desde 0.
 
@@ -216,26 +240,24 @@ def _():
 @app.function
 def limpiar(ticks: pd.DataFrame, intercambios: pd.DataFrame) -> pd.DataFrame:
     """L3. Filas en juego, cada una con su intercambio."""
-    columnas_salida = list(ticks.columns) + ["intercambio", "nulo"]
-    solo_juego = ticks[ticks["state"] == "playing"].copy()
-
-    if len(solo_juego) == 0 or len(intercambios) == 0:
-        vacio = pd.DataFrame(columns=columnas_salida)
+    juego = ticks[ticks["state"] == "playing"].copy()
+    if juego.empty or intercambios.empty:
+        vacio = ticks.iloc[0:0].copy()
+        vacio["intercambio"] = pd.Series(dtype="int64")
+        vacio["nulo"] = pd.Series(dtype="bool")
         return vacio
 
-    solo_juego["intercambio"] = -1
-    solo_juego["nulo"] = False
+    juego["intercambio"] = -1
+    juego["nulo"] = False
+    for fila in intercambios.itertuples():
+        en_intervalo = (juego["tick"] >= fila.start_tick) & (
+            juego["tick"] <= fila.end_tick
+        )
+        juego.loc[en_intervalo, "intercambio"] = fila.intercambio
+        juego.loc[en_intervalo, "nulo"] = fila.outcome == "let"
 
-    for _, fila in intercambios.iterrows():
-        condicion = (solo_juego["tick"] >= fila["start_tick"]) & (solo_juego["tick"] <= fila["end_tick"])
-        solo_juego.loc[condicion, "intercambio"] = fila["intercambio"]
-        solo_juego.loc[condicion, "nulo"] = fila["outcome"] == "let"
-
-    resultado = solo_juego[solo_juego["intercambio"] != -1].copy()
-    resultado["intercambio"] = resultado["intercambio"].astype("int64")
-    resultado["nulo"] = resultado["nulo"].astype("bool")
-    resultado = resultado.reset_index(drop=True)
-    return resultado[columnas_salida]
+    juego = juego[juego["intercambio"] != -1].reset_index(drop=True)
+    return juego
 
 
 @app.cell(hide_code=True)
@@ -259,13 +281,13 @@ def _():
 
     donde
 
-- **`vuelo`:** número de orden (0, 1, …), en orden de tick.
-- **`intercambio`:** intercambio al que pertenece.
-- **`golpes`:** el `rally_hits` de sus filas (golpes dados antes del vuelo).
-- **`tick_ini`**, **`tick_fin`:** primer y último tick del vuelo.
-- **`n_ticks`:** número de filas del vuelo.
-- **`receptor`:** hacia dónde va la bola: `"left"` si va hacia la izquierda, `"right"` si va hacia la derecha. Si el vuelo tiene un solo tick, va hacia la raqueta más lejana.
-- **`final`:** `"golpe"` si le sigue otro vuelo del mismo intercambio, `"nulo"` si es el último de un intercambio nulo y `"fallo"` si es el último de un intercambio que terminó en punto.
+    - **`vuelo`:** número de orden (0, 1, …), en orden de tick.
+    - **`intercambio`:** intercambio al que pertenece.
+    - **`golpes`:** el `rally_hits` de sus filas (golpes dados antes del vuelo).
+    - **`tick_ini`**, **`tick_fin`:** primer y último tick del vuelo.
+    - **`n_ticks`:** número de filas del vuelo.
+    - **`receptor`:** hacia dónde va la bola: `"left"` si va hacia la izquierda, `"right"` si va hacia la derecha. Si el vuelo tiene un solo tick, va hacia la raqueta más lejana.
+    - **`final`:** `"golpe"` si le sigue otro vuelo del mismo intercambio, `"nulo"` si es el último de un intercambio nulo y `"fallo"` si es el último de un intercambio que terminó en punto.
     """)
     return
 
@@ -273,8 +295,17 @@ def _():
 @app.function
 def vuelos(juego: pd.DataFrame) -> pd.DataFrame:
     """L4. Una fila por vuelo."""
-    columnas = ["vuelo","intercambio","golpes","tick_ini","tick_fin","n_ticks","receptor","final"]
-    if len(juego) == 0:
+    columnas = [
+        "vuelo",
+        "intercambio",
+        "golpes",
+        "tick_ini",
+        "tick_fin",
+        "n_ticks",
+        "receptor",
+        "final",
+    ]
+    if juego.empty:
         return pd.DataFrame(columns=columnas)
 
     agrupado = (
@@ -288,23 +319,24 @@ def vuelos(juego: pd.DataFrame) -> pd.DataFrame:
             nulo=("nulo", "first"),
         )
         .rename(columns={"rally_hits": "golpes"})
+        .sort_values("tick_ini")
+        .reset_index(drop=True)
     )
 
-    agrupado = agrupado.sort_values("tick_ini").reset_index(drop=True)
-
     centro_x = (X_IZQ + X_DER) / 2.0
-    va_derecha = agrupado["x_fin"] > agrupado["x_ini"]
-    lejana_derecha = agrupado["x_ini"] < centro_x
-    sentido_si_uno = np.where(lejana_derecha, "right", "left")
-    sentido_si_varios = np.where(va_derecha, "right", "left")
-    agrupado["receptor"] = np.where(agrupado["n_ticks"] > 1, sentido_si_varios, sentido_si_uno)
+    agrupado["receptor"] = np.where(
+        agrupado["n_ticks"] > 1,
+        np.where(agrupado["x_fin"] > agrupado["x_ini"], "right", "left"),
+        np.where(agrupado["x_ini"] < centro_x, "right", "left"),
+    )
 
-    siguiente_intercambio = agrupado["intercambio"].shift(-1)
-    es_ultimo_del_intercambio = agrupado["intercambio"] != siguiente_intercambio
-    si_es_ultimo = np.where(agrupado["nulo"], "nulo", "fallo")
-    agrupado["final"] = np.where(es_ultimo_del_intercambio, si_es_ultimo, "golpe")
-
-    agrupado["vuelo"] = range(len(agrupado))
+    es_ultimo = agrupado["intercambio"] != agrupado["intercambio"].shift(-1)
+    agrupado["final"] = np.where(
+        ~es_ultimo,
+        "golpe",
+        np.where(agrupado["nulo"], "nulo", "fallo"),
+    )
+    agrupado.insert(0, "vuelo", range(len(agrupado)))
     return agrupado[columnas]
 
 
@@ -317,21 +349,21 @@ def _():
 
     Antes de cargarla, `cargar` comprueba que lo que devuelven tus funciones es coherente (la función `comprobar_coherencia` del módulo `pong.analisis`). Si alguna comprobación falla, **no se carga la partida**: el resumen y todas las figuras muestran qué comprobación ha fallado, y tienes que corregir L1–L4. Comprueba que:
 
-- `meta` tiene las claves pedidas y `intercambios`, `ticks`, `juego` y `vuelos` tienen las columnas pedidas, con esos nombres y en ese orden;
-- no hay valores nulos en `juego`, todas sus filas son `playing` y sus ticks son consecutivos dentro de cada intercambio;
-- los intercambios de `juego` y de `vuelos` son los mismos y están en `intercambios`;
-- cada intercambio terminado en punto tiene `hits + 1` vuelos y su mayor `rally_hits` es `hits`; cada nulo (se declara en el mismo tick del golpe número 100) tiene `hits` vuelos y su mayor `rally_hits` es `hits − 1`;
-- los intercambios terminados en punto tienen ganador y los nulos no;
-- los receptores de vuelos consecutivos de un intercambio se alternan.
+    - `meta` tiene las claves pedidas y `intercambios`, `ticks`, `juego` y `vuelos` tienen las columnas pedidas, con esos nombres y en ese orden;
+    - no hay valores nulos en `juego`, todas sus filas son `playing` y sus ticks son consecutivos dentro de cada intercambio;
+    - los intercambios de `juego` y de `vuelos` son los mismos y están en `intercambios`;
+    - cada intercambio terminado en punto tiene `hits + 1` vuelos y su mayor `rally_hits` es `hits`; cada nulo (se declara en el mismo tick del golpe número 100) tiene `hits` vuelos y su mayor `rally_hits` es `hits − 1`;
+    - los intercambios terminados en punto tienen ganador y los nulos no;
+    - los receptores de vuelos consecutivos de un intercambio se alternan.
 
     Lo que contiene `d`:
 
-- **`d.meta`** y **`d.intercambios`:** lo que devuelve L1.
-- **`d.ticks`**, **`d.juego`** y **`d.vuelos`:** lo que devuelven L2, L3 y L4.
-- **`d.verdad`:** la «verdad» del motor, que los bots no ven: una fila por tick (la fila `t` es el tick `t`) con las columnas `tick`, `ball_vx`, `ball_vy`, `ball_ay` y `ball_speed`. Se usa en P4.
-- **`d.nombre(lado)`:** nombre del bot de un lado (`"left"` o `"right"`).
-- **`filas_vuelo(d, v)`:** las filas de `d.juego` de un vuelo `v` (una fila de `d.vuelos`, por ejemplo de `d.vuelos.itertuples()`). Por ejemplo, las ordenadas del vuelo son `d.juego["ball_y"].to_numpy()[filas_vuelo(d, v)]`.
-- **`figura_sin_datos(titulo)`:** devuélvela cuando una figura no tenga datos que dibujar en la partida (por ejemplo, en un abandono).
+    - **`d.meta`** y **`d.intercambios`:** lo que devuelve L1.
+    - **`d.ticks`**, **`d.juego`** y **`d.vuelos`:** lo que devuelven L2, L3 y L4.
+    - **`d.verdad`:** la «verdad» del motor, que los bots no ven: una fila por tick (la fila `t` es el tick `t`) con las columnas `tick`, `ball_vx`, `ball_vy`, `ball_ay` y `ball_speed`. Se usa en P4.
+    - **`d.nombre(lado)`:** nombre del bot de un lado (`"left"` o `"right"`).
+    - **`filas_vuelo(d, v)`:** las filas de `d.juego` de un vuelo `v` (una fila de `d.vuelos`, por ejemplo de `d.vuelos.itertuples()`). Por ejemplo, las ordenadas del vuelo son `d.juego["ball_y"].to_numpy()[filas_vuelo(d, v)]`.
+    - **`figura_sin_datos(titulo)`:** devuélvela cuando una figura no tenga datos que dibujar en la partida (por ejemplo, en un abandono).
     """)
     return
 
@@ -375,11 +407,12 @@ def _():
 
 @app.function
 def v0_y_a(y: np.ndarray) -> tuple[float, float]:
-    """Estima (v0, a) con las tres primeras observaciones de un vuelo. Devuelve (nan, nan) si hay menos de tres observaciones."""
+    """Estima ``(v0, a)`` con las tres primeras observaciones de un vuelo.
 
+    Devuelve ``(nan, nan)`` si hay menos de tres observaciones.
+    """
     if len(y) < 3:
         return math.nan, math.nan
-
     d1 = float(y[1] - y[0])
     d2 = float(y[2] - y[1])
     a = d2 - d1
@@ -401,7 +434,11 @@ def _():
 
 @app.function
 def ticks_validos(y0: float, v0: float, a: float, n_obs: int) -> np.ndarray:
-    """Devuelve True en los ticks m >= 1 antes de tocar una pared."""
+    """Máscara booleana de longitud ``n_obs``: ``True`` en los ``n ≥ 1`` válidos.
+
+    Un tick es válido si la ordenada desplegada del modelo,
+    ``Y_m = y0 + m·v0 + a·m(m+1)/2``, está en [R, H − R] para todo ``m ≤ n``.
+    """
     valido = np.zeros(max(n_obs, 0), dtype=bool)
     if n_obs <= 1 or y0 < R or y0 > H - R:
         return valido
@@ -421,11 +458,11 @@ def _():
 
     Para cada vuelo con tres o más ticks, estima $v_{y,0}$ y $a_{y,0}$ con `v0_y_a` y calcula los residuos $\Delta y_n - (v_{y,0} + n\,a_{y,0})$ en sus ticks válidos, con $\Delta y_n = y_n - y_{n-1}$. Devuelve un `DataFrame` con una fila por tick válido y las columnas:
 
-- **`vuelo`**, **`n`**;
-- **`dy`:** $\Delta y_n$ medida;
-- **`modelo`:** $v_{y,0} + n\,a_{y,0}$;
-- **`residuo`:** `dy − modelo`;
-- **`rebote_inicial`:** `True` en todas las filas de un vuelo cuyo residuo máximo en valor absoluto supera 1e-6. Son vuelos con un rebote en sus tres primeras observaciones: `v0_y_a` los estima mal y se resuelven en P2. Un vuelo así puede no marcarse si el modelo (erróneo) predice el contacto con la pared enseguida: entonces sus ticks válidos son muy pocos y sus residuos, nulos.
+    - **`vuelo`**, **`n`**;
+    - **`dy`:** $\Delta y_n$ medida;
+    - **`modelo`:** $v_{y,0} + n\,a_{y,0}$;
+    - **`residuo`:** `dy − modelo`;
+    - **`rebote_inicial`:** `True` en todas las filas de un vuelo cuyo residuo máximo en valor absoluto supera 1e-6. Son vuelos con un rebote en sus tres primeras observaciones: `v0_y_a` los estima mal y se resuelven en P2. Un vuelo así puede no marcarse si el modelo (erróneo) predice el contacto con la pared enseguida: entonces sus ticks válidos son muy pocos y sus residuos, nulos.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
@@ -441,55 +478,126 @@ def _():
 
 @app.function
 def residuos_p1(d: Datos) -> pd.DataFrame:
-    """Calcula los residuos dy - modelo en los ticks validos de cada vuelo."""
+    """Residuos de P1 en los ticks válidos de los vuelos con 3 o más ticks.
+
+    Returns:
+        Una fila por tick válido, con las columnas ``vuelo``, ``n``, ``dy``
+        (Δy_n medida), ``modelo`` (v0 + n·a), ``residuo`` (``dy − modelo``) y
+        ``rebote_inicial`` (``True`` en todas las filas de un vuelo cuyo
+        residuo máximo en valor absoluto supera 1e-6). Un vuelo con un
+        rebote en sus tres primeras observaciones puede no marcarse si el
+        modelo (erróneo) predice el contacto con la pared enseguida: entonces
+        sus ticks válidos son muy pocos y sus residuos, nulos.
+    """
     columnas = ["vuelo", "n", "dy", "modelo", "residuo", "rebote_inicial"]
-    todos_y = d.juego["ball_y"].to_numpy()
-    filas_salida = []
+    tablas = []
+    ball_y = d.juego["ball_y"].to_numpy()
 
-    for idx_vuelo in range(len(d.vuelos)):
-        v = d.vuelos.iloc[idx_vuelo]
-        if int(v["n_ticks"]) < 3:
+    for v in d.vuelos.itertuples():
+        if v.n_ticks < 3:
             continue
-
-        indices = filas_vuelo(d, v)
-        y = todos_y[indices]
+        y = ball_y[filas_vuelo(d, v)]
         v0, a = v0_y_a(y)
-        if math.isnan(v0) or math.isnan(a):
+        val = ticks_validos(float(y[0]), v0, a, len(y))
+        ns = np.where(val)[0]
+        if len(ns) == 0:
             continue
+        dy = y[ns] - y[ns - 1]
+        modelo = v0 + ns * a
+        residuo = dy - modelo
+        rebote_ini = bool(np.max(np.abs(residuo)) > 1e-6)
+        tablas.append(
+            pd.DataFrame(
+                {
+                    "vuelo": v.vuelo,
+                    "n": ns,
+                    "dy": dy,
+                    "modelo": modelo,
+                    "residuo": residuo,
+                    "rebote_inicial": rebote_ini,
+                }
+            )
+        )
 
-        validos = ticks_validos(float(y[0]), v0, a, len(y))
-        dy_med = np.diff(y)
-        ns = np.arange(1, len(y), dtype=float)
-        modelos = v0 + ns * a
-        residuos = dy_med - modelos
-
-        max_res = 0.0
-        for i in range(1, len(y)):
-            if validos[i]:
-                val_abs = abs(float(residuos[i - 1]))
-                if val_abs > max_res:
-                    max_res = val_abs
-
-        reb_ini = max_res > 1e-6
-        num_vuelo = int(v["vuelo"])
-
-        for i in range(1, len(y)):
-            if validos[i]:
-                filas_salida.append(
-                    {
-                        "vuelo": num_vuelo,
-                        "n": int(i),
-                        "dy": float(dy_med[i - 1]),
-                        "modelo": float(modelos[i - 1]),
-                        "residuo": float(residuos[i - 1]),
-                        "rebote_inicial": reb_ini,
-                    }
-                )
-
-    if len(filas_salida) == 0:
+    if not tablas:
         return pd.DataFrame(columns=columnas)
+    return pd.concat(tablas, ignore_index=True)[columnas]
 
-    return pd.DataFrame(filas_salida)[columnas]
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    #### `figura_p1(d)`
+
+    Figura con dos paneles, uno junto al otro:
+
+    - **Izquierda:** $\Delta y_n$ medida y el modelo $v_{y,0} + n\,a_{y,0}$ frente a $n$ en un vuelo con rebotes: el más largo de los que tienen algún rebote y no tienen rebote inicial (según `comprobar_p2`, de P2), preferiblemente con efecto ($a_{y,0} \neq 0$). Marca los rebotes con líneas verticales discontinuas.
+    - **Derecha:** el residuo $|\Delta y_n - (v_{y,0} + n\,a_{y,0})|$ frente a $n$ en todos los ticks válidos de los vuelos sin rebote inicial, con el eje vertical en escala logarítmica. Los residuos nulos no se pueden dibujar en escala logarítmica: dibújalos en 1e-16.
+
+    **Tipo de gráfico:** izquierda, puntos (medida) y línea (modelo) con líneas verticales; derecha, diagrama de dispersión con escala logarítmica en el eje vertical.
+    """)
+    return
+
+
+@app.function
+def figura_p1(d: Datos) -> plt.Figure:
+    """Figura P1 (dos paneles; ver el enunciado de P1)."""
+    res = residuos_p1(d)
+    p2 = comprobar_p2(d)
+    if res.empty or p2.empty:
+        return figura_sin_datos("P1. Movimiento entre golpes")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5))
+
+    cand = p2[(p2["rebotes"] > 0) & (~p2["rebote_inicial"])]
+    if cand.empty:
+        cand = p2[p2["rebotes"] > 0]
+    if not cand.empty:
+        con_efecto = cand[cand["a"].abs() > 1e-4]
+        tabla = con_efecto if not con_efecto.empty else cand
+        elegido = tabla.sort_values("n_ticks", ascending=False).iloc[0]
+        v_row = d.vuelos[d.vuelos["vuelo"] == elegido["vuelo"]].iloc[0]
+        y = d.juego["ball_y"].to_numpy()[filas_vuelo(d, v_row)]
+        Y, v0, a = desplegar(y)
+        ns = np.arange(1, len(y))
+        ax1.plot(ns, np.diff(y), ".", label=r"$\Delta y_n$ medida", markersize=4)
+        ax1.plot(ns, v0 + ns * a, "-", label=r"Modelo $v_{y,0} + n a_{y,0}$")
+        k = np.floor((Y - R) / L)
+        rebotes_n = np.where(np.diff(k) != 0)[0] + 1
+        for i, rn in enumerate(rebotes_n):
+            ax1.axvline(
+                rn,
+                color="gray",
+                linestyle="--",
+                label="Rebote" if i == 0 else None,
+            )
+        ax1.set_title(f"Vuelo {int(elegido['vuelo'])} (a = {a:.4f} px/tick²)")
+        ax1.set_xlabel("n (ticks desde el golpe)")
+        ax1.set_ylabel(r"$\Delta y_n$ (px/tick)")
+        ax1.legend()
+    else:
+        ax1.set_title("Sin vuelos con rebotes")
+
+    sin_reb = res[~res["rebote_inicial"]]
+    if not sin_reb.empty:
+        err = np.maximum(np.abs(sin_reb["residuo"].to_numpy()), 1e-16)
+        ax2.scatter(sin_reb["n"], err, s=6, alpha=0.4)
+        ax2.set_yscale("log")
+        ax2.set_title("Residuos en ticks válidos (sin rebote inicial)")
+        ax2.set_xlabel("n (ticks desde el golpe)")
+        ax2.set_ylabel(r"$|\Delta y_n - (v_{y,0} + n a_{y,0})|$ (px/tick)")
+    else:
+        ax2.set_title("Sin ticks válidos")
+
+    fig.suptitle("P1. Movimiento entre golpes")
+    fig.tight_layout()
+    return fig
+
+
+@app.cell
+def _(d):
+    apartado("Figura P1", figura_p1, d)
+    return
 
 
 @app.cell(hide_code=True)
@@ -525,9 +633,9 @@ def _():
 
     Devuelve `(Y, v0, a)`: la ordenada desplegada $Y$ de un vuelo (un array de su misma longitud) y sus $v_{y,0}$ y $a_{y,0}$. Si hay un rebote en las tres primeras observaciones, hay que reflejarlas antes de estimar $v_{y,0}$ y $a_{y,0}$: $Y = 2R - y$ en la pared de abajo ($y < H/2$) y $Y = 2(H - R) - y$ en la de arriba. De los desdobles posibles, en este orden,
 
-1. ninguno,
-2. reflejar la tercera observación,
-3. reflejar la segunda y la tercera,
+    1. ninguno,
+    2. reflejar la tercera observación,
+    3. reflejar la segunda y la tercera,
 
     se elige el primero con el que $F(Y) = y$ en todo el vuelo (con tolerancia 1e-6). Si el vuelo tiene menos de tres observaciones o ningún desdoble lo cumple, devuelve un array de `nan` de la misma longitud y `v0` y `a` iguales a `nan`.
 
@@ -537,44 +645,37 @@ def _():
 
 
 @app.function
-def _reflejar_punto(val: float) -> float:
-    """Refleja una coordenada respecto al borde inferior o superior."""
-    if val < H / 2.0:
-        return 2.0 * R - val
-    return 2.0 * (H - R) - val
-
-
-@app.function
 def desplegar(y: np.ndarray) -> tuple[np.ndarray, float, float]:
-    """Despliega la posicion y de un vuelo y devuelve (Y, v0, a)."""
+    """Ordenada desplegada ``Y`` de un vuelo y su ``(v0, a)``.
+
+    Returns:
+        ``(Y, v0, a)``; si el vuelo tiene menos de tres observaciones o
+        ningún desdoble cumple F(Y) = y (con tolerancia 1e-6), ``Y`` es un
+        array de ``nan`` de la misma longitud y ``v0`` y ``a`` son ``nan``.
+    """
     y_arr = np.asarray(y, dtype=float)
     n_obs = len(y_arr)
-    vacio_y = np.full(n_obs, math.nan)
-
     if n_obs < 3:
-        return vacio_y, math.nan, math.nan
+        return np.full(n_obs, np.nan), math.nan, math.nan
 
-    y0 = float(y_arr[0])
-    y1 = float(y_arr[1])
-    y2 = float(y_arr[2])
+    def reflejar(val: float) -> float:
+        return 2.0 * R - val if val < H / 2.0 else 2.0 * (H - R) - val
 
+    y0, y1, y2 = float(y_arr[0]), float(y_arr[1]), float(y_arr[2])
     candidatos = [
         np.array([y0, y1, y2]),
-        np.array([y0, y1, _reflejar_punto(y2)]),
-        np.array([y0, _reflejar_punto(y1), _reflejar_punto(y2)]),
+        np.array([y0, y1, reflejar(y2)]),
+        np.array([y0, reflejar(y1), reflejar(y2)]),
     ]
-
-    ns = np.arange(n_obs, dtype=float)
+    n = np.arange(n_obs, dtype=float)
 
     for tres in candidatos:
         v0, a = v0_y_a(tres)
-        Y = y0 + ns * v0 + a * ns * (ns + 1.0) / 2.0
-        plegado = plegar(Y)
-        error_max = float(np.max(np.abs(plegado - y_arr)))
-        if error_max < 1e-6:
+        Y = y0 + n * v0 + a * n * (n + 1.0) / 2.0
+        if np.max(np.abs(plegar(Y) - y_arr)) < 1e-6:
             return Y, v0, a
 
-    return vacio_y, math.nan, math.nan
+    return np.full(n_obs, np.nan), math.nan, math.nan
 
 
 @app.cell(hide_code=True)
@@ -591,22 +692,12 @@ def _():
 
 @app.function
 def ajuste_mc(Y: np.ndarray) -> tuple[float, float, float]:
-    """Calcula (y0, v0, a) por minimos cuadrados con el modelo de P1."""
-    valores_y = np.asarray(Y, dtype=float)
-    n_datos = len(valores_y)
-    n = np.arange(n_datos, dtype=float)
-
-    unos = np.ones(n_datos, dtype=float)
-    termino_a = n * (n + 1.0) / 2.0
-    matriz_a = np.column_stack([unos, n, termino_a])
-
-    solucion = np.linalg.lstsq(matriz_a, valores_y, rcond=None)
-    coef = solucion[0]
-
-    y0 = float(coef[0])
-    v0 = float(coef[1])
-    a = float(coef[2])
-    return y0, v0, a
+    """``(y0, v0, a)`` por mínimos cuadrados con el modelo de P1."""
+    Y_arr = np.asarray(Y, dtype=float)
+    n = np.arange(len(Y_arr), dtype=float)
+    A = np.column_stack([np.ones(len(n)), n, n * (n + 1.0) / 2.0])
+    coef = np.linalg.lstsq(A, Y_arr, rcond=None)[0]
+    return float(coef[0]), float(coef[1]), float(coef[2])
 
 
 @app.cell(hide_code=True)
@@ -616,12 +707,12 @@ def _():
 
     Devuelve un `DataFrame` con una fila por cada vuelo con tres o más ticks que se puede desplegar (`desplegar` no da `nan`) y las columnas:
 
-- **`vuelo`**, **`n_ticks`**;
-- **`error_plegado`:** máximo de $|F(Y) - y|$ en el vuelo;
-- **`v0`**, **`a`:** los de `desplegar`;
-- **`y0_mc`**, **`v0_mc`**, **`a_mc`:** los de `ajuste_mc`;
-- **`rebotes`:** número de veces que $Y$ cruza una frontera $R + kL$ ($k$ entero), es decir, número de cambios de $\lfloor (Y - R)/L \rfloor$;
-- **`rebote_inicial`:** `True` si hubo que reflejar alguna de las tres primeras observaciones.
+    - **`vuelo`**, **`n_ticks`**;
+    - **`error_plegado`:** máximo de $|F(Y) - y|$ en el vuelo;
+    - **`v0`**, **`a`:** los de `desplegar`;
+    - **`y0_mc`**, **`v0_mc`**, **`a_mc`:** los de `ajuste_mc`;
+    - **`rebotes`:** número de veces que $Y$ cruza una frontera $R + kL$ ($k$ entero), es decir, número de cambios de $\lfloor (Y - R)/L \rfloor$;
+    - **`rebote_inicial`:** `True` si hubo que reflejar alguna de las tres primeras observaciones.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son (redondeadas):
 
@@ -637,7 +728,7 @@ def _():
 
 @app.function
 def comprobar_p2(d: Datos) -> pd.DataFrame:
-    """Devuelve una fila por vuelo desplegable de 3 o mas ticks."""
+    """Una fila por vuelo con 3 o más ticks que se puede desplegar."""
     columnas = [
         "vuelo",
         "n_ticks",
@@ -651,42 +742,24 @@ def comprobar_p2(d: Datos) -> pd.DataFrame:
         "rebote_inicial",
     ]
     registros = []
-    todos_y = d.juego["ball_y"].to_numpy()
+    ball_y = d.juego["ball_y"].to_numpy()
 
-    for idx_vuelo in range(len(d.vuelos)):
-        v = d.vuelos.iloc[idx_vuelo]
-        if int(v["n_ticks"]) < 3:
+    for v in d.vuelos.itertuples():
+        if v.n_ticks < 3:
             continue
-
-        indices = filas_vuelo(d, v)
-        y = todos_y[indices]
+        y = ball_y[filas_vuelo(d, v)]
         Y, v0, a = desplegar(y)
-
         if math.isnan(v0):
             continue
-
         y0_mc, v0_mc, a_mc = ajuste_mc(Y)
-
-        rebotes = 0
-        for i in range(1, len(Y)):
-            franja_anterior = math.floor((float(Y[i - 1]) - R) / L)
-            franja_actual = math.floor((float(Y[i]) - R) / L)
-            if franja_actual != franja_anterior:
-                rebotes = rebotes + 1
-
-        rebote_ini = False
-        for i in range(3):
-            if abs(float(Y[i]) - float(y[i])) > 1e-9:
-                rebote_ini = True
-                break
-
-        error_plegado = float(np.max(np.abs(plegar(Y) - y)))
-
+        k = np.floor((Y - R) / L)
+        rebotes = int(np.sum(np.diff(k) != 0))
+        rebote_ini = not bool(np.allclose(Y[:3], y[:3], atol=1e-9))
         registros.append(
             {
-                "vuelo": int(v["vuelo"]),
-                "n_ticks": int(v["n_ticks"]),
-                "error_plegado": error_plegado,
+                "vuelo": int(v.vuelo),
+                "n_ticks": int(v.n_ticks),
+                "error_plegado": float(np.max(np.abs(plegar(Y) - y))),
                 "v0": v0,
                 "a": a,
                 "y0_mc": y0_mc,
@@ -697,96 +770,9 @@ def comprobar_p2(d: Datos) -> pd.DataFrame:
             }
         )
 
-    if len(registros) == 0:
+    if not registros:
         return pd.DataFrame(columns=columnas)
-
     return pd.DataFrame(registros)[columnas]
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    #### `figura_p1(d)`
-
-    Figura con dos paneles, uno junto al otro:
-
-- **Izquierda:** $\Delta y_n$ medida y el modelo $v_{y,0} + n\,a_{y,0}$ frente a $n$ en un vuelo con rebotes: el más largo de los que tienen algún rebote y no tienen rebote inicial (según `comprobar_p2`, de P2), preferiblemente con efecto ($a_{y,0} \neq 0$). Marca los rebotes con líneas verticales discontinuas.
-- **Derecha:** el residuo $|\Delta y_n - (v_{y,0} + n\,a_{y,0})|$ frente a $n$ en todos los ticks válidos de los vuelos sin rebote inicial, con el eje vertical en escala logarítmica. Los residuos nulos no se pueden dibujar en escala logarítmica: dibújalos en 1e-16.
-
-    **Tipo de gráfico:** izquierda, puntos (medida) y línea (modelo) con líneas verticales; derecha, diagrama de dispersión con escala logarítmica en el eje vertical.
-    """)
-    return
-
-
-@app.function
-def figura_p1(d: Datos) -> plt.Figure:
-    """Dibuja la figura de P1 con dos paneles."""
-    res = residuos_p1(d)
-    p2 = comprobar_p2(d)
-    if len(res) == 0 or len(p2) == 0:
-        return figura_sin_datos("P1. Movimiento entre golpes")
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5))
-
-    cand = p2[(p2["rebotes"] > 0) & (~p2["rebote_inicial"])]
-    if len(cand) == 0:
-        cand = p2[p2["rebotes"] > 0]
-
-    if len(cand) > 0:
-        con_efecto = cand[cand["a"].abs() > 1e-4]
-        if len(con_efecto) > 0:
-            tabla = con_efecto
-        else:
-            tabla = cand
-
-        tabla_ordenada = tabla.sort_values("n_ticks", ascending=False)
-        elegido = tabla_ordenada.iloc[0]
-
-        mask_vuelo = d.vuelos["vuelo"] == elegido["vuelo"]
-        v_row = d.vuelos[mask_vuelo].iloc[0]
-
-        todos_y = d.juego["ball_y"].to_numpy()
-        y = todos_y[filas_vuelo(d, v_row)]
-        Y, v0, a = desplegar(y)
-
-        ns = np.arange(1, len(y))
-        ax1.plot(ns, np.diff(y), ".", label="dy medida", markersize=4)
-        ax1.plot(ns, v0 + ns * a, "-", label="Modelo")
-
-        k = np.floor((Y - R) / L)
-        rebotes_n = np.where(np.diff(k) != 0)[0] + 1
-        for i in range(len(rebotes_n)):
-            rn = rebotes_n[i]
-            etiqueta = "Rebote" if i == 0 else None
-            ax1.axvline(rn, color="gray", linestyle="--", label=etiqueta)
-
-        ax1.set_title(f"Vuelo {int(elegido['vuelo'])} (a = {a:.4f})")
-        ax1.set_xlabel("n (ticks desde el golpe)")
-        ax1.set_ylabel("dy (px/tick)")
-        ax1.legend()
-    else:
-        ax1.set_title("Sin vuelos con rebotes")
-
-    sin_reb = res[~res["rebote_inicial"]]
-    if len(sin_reb) > 0:
-        err = np.maximum(np.abs(sin_reb["residuo"].to_numpy()), 1e-16)
-        ax2.scatter(sin_reb["n"], err, s=6, alpha=0.4)
-        ax2.set_yscale("log")
-        ax2.set_title("Residuos en ticks validos")
-        ax2.set_xlabel("n (ticks desde el golpe)")
-        ax2.set_ylabel("|residuo|")
-    else:
-        ax2.set_title("Sin ticks validos")
-
-    fig.suptitle("P1. Movimiento entre golpes")
-    fig.tight_layout()
-    return fig
-
-
-@app.cell
-def _(d):
-    apartado("Figura P1", figura_p1, d)
-    return
 
 
 @app.cell(hide_code=True)
@@ -803,23 +789,19 @@ def _():
 
 @app.function
 def figura_p2(d: Datos) -> plt.Figure:
-    """Dibuja la figura de P2 comparando Y desplegada e y plegada."""
+    """Figura P2 (ver el enunciado de P2)."""
     p2 = comprobar_p2(d)
-    if len(p2) == 0:
+    if p2.empty:
         return figura_sin_datos("P2. Plegado")
 
     cand = p2[(p2["rebotes"] >= 2) & (~p2["rebote_inicial"])]
-    if len(cand) == 0:
+    if cand.empty:
         cand = p2[p2["rebotes"] >= 1]
-    if len(cand) == 0:
+    if cand.empty:
         return figura_sin_datos("P2. Plegado (sin rebotes)")
 
-    tabla_ordenada = cand.sort_values("n_ticks", ascending=False)
-    elegido = tabla_ordenada.iloc[0]
-
-    mask_vuelo = d.vuelos["vuelo"] == elegido["vuelo"]
-    v_row = d.vuelos[mask_vuelo].iloc[0]
-
+    elegido = cand.sort_values("n_ticks", ascending=False).iloc[0]
+    v_row = d.vuelos[d.vuelos["vuelo"] == elegido["vuelo"]].iloc[0]
     idx = filas_vuelo(d, v_row)
     ticks = d.juego["tick"].to_numpy()[idx]
     y = d.juego["ball_y"].to_numpy()[idx]
@@ -829,24 +811,17 @@ def figura_p2(d: Datos) -> plt.Figure:
     ax.plot(ticks, Y, label="Desplegada Y")
     ax.plot(ticks, y, label="Plegada y = F(Y)")
 
-    y_min = float(np.min(Y))
-    y_max = float(np.max(Y))
-    k_min = int(math.floor((y_min - R) / L))
-    k_max = int(math.ceil((y_max - R) / L))
-
+    k_min = int(math.floor((float(np.min(Y)) - R) / L))
+    k_max = int(math.ceil((float(np.max(Y)) - R) / L))
     for k in range(k_min, k_max + 1):
         frontera = R + k * L
-        if k == 0 or k == 1:
-            estilo = "-"
-            color = "black"
-        else:
-            estilo = ":"
-            color = "gray"
+        estilo = "-" if k in (0, 1) else ":"
+        color = "black" if k in (0, 1) else "gray"
         ax.axhline(frontera, color=color, linestyle=estilo, linewidth=1.0)
 
-    num_vuelo = int(elegido["vuelo"])
-    num_rebotes = int(elegido["rebotes"])
-    ax.set_title(f"P2. Plegado - Vuelo {num_vuelo} ({num_rebotes} rebotes)")
+    ax.set_title(
+        f"P2. Plegado — Vuelo {int(elegido['vuelo'])} ({int(elegido['rebotes'])} rebotes)"
+    )
     ax.set_xlabel("Tick")
     ax.set_ylabel("Ordenada (px)")
     ax.legend()
@@ -882,14 +857,10 @@ def _():
 
 @app.function
 def cruce(x0: float, vx: float, X: float) -> tuple[int, float]:
-    """Devuelve (n*, tau): tick de cruce del plano X y fraccion del tick."""
+    """``(n*, τ)``: primer tick con cruce del plano ``X`` y fracción del tick."""
     if vx == 0.0:
         return 0, math.nan
-
-    distancia = X - x0
-    ticks_antes = math.floor(distancia / vx)
-    n_star = int(ticks_antes) + 1
-
+    n_star = int(math.floor((X - x0) / vx)) + 1
     x_prev = x0 + (n_star - 1) * vx
     tau = (X - x_prev) / vx
     return n_star, float(tau)
@@ -909,16 +880,11 @@ def _():
 
 @app.function
 def ordenada_impacto(y0: float, v0: float, a: float, n: int, tau: float) -> float:
-    """Devuelve y* plegada en el tick n con fraccion tau."""
+    """``y*`` del cruce en el tick ``n`` con fracción ``tau`` (modelo de P1)."""
     y_prev = y0 + (n - 1) * v0 + a * (n - 1) * n / 2.0
     y_curr = y0 + n * v0 + a * n * (n + 1) / 2.0
-
-    diferencia = y_curr - y_prev
-    y_star = y_prev + tau * diferencia
-
-    array_y = np.array([y_star], dtype=float)
-    plegada = plegar(array_y)
-    return float(plegada[0])
+    y_star = y_prev + tau * (y_curr - y_prev)
+    return float(plegar(np.array([y_star]))[0])
 
 
 @app.cell(hide_code=True)
@@ -928,13 +894,13 @@ def _():
 
     Devuelve un `DataFrame` con una fila por cada vuelo que termina en golpe o fallo y se puede desplegar, con las columnas:
 
-- **`vuelo`**, **`receptor`**, **`final`:** las de `d.vuelos`;
-- **`tick_cruce`:** `tick_ini` + $n^*$;
-- **`y_pred`:** $y^*$;
-- **`y_reg`:** la ordenada de impacto registrada, la `ball_y` de la primera fila del vuelo siguiente si hay golpe; `nan` si hay fallo;
-- **`p`:** la raqueta del receptor en la fila `tick_cruce` de `d.ticks` (`nan` si no existe);
-- **`golpe_pred`:** $|y^* - p| \le 46$;
-- **`s`:** la velocidad de intercambio, $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$, con $v_{x,0} = x_1 - x_0$.
+    - **`vuelo`**, **`receptor`**, **`final`:** las de `d.vuelos`;
+    - **`tick_cruce`:** `tick_ini` + $n^*$;
+    - **`y_pred`:** $y^*$;
+    - **`y_reg`:** la ordenada de impacto registrada, la `ball_y` de la primera fila del vuelo siguiente si hay golpe; `nan` si hay fallo;
+    - **`p`:** la raqueta del receptor en la fila `tick_cruce` de `d.ticks` (`nan` si no existe);
+    - **`golpe_pred`:** $|y^* - p| \le 46$;
+    - **`s`:** la velocidad de intercambio, $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$, con $v_{x,0} = x_1 - x_0$.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
@@ -949,99 +915,75 @@ def _():
 
 @app.function
 def comprobar_p3(d: Datos) -> pd.DataFrame:
-    """Calcula la prediccion del cruce en vuelos que acaban en golpe o fallo."""
-    columnas = ["vuelo","receptor","final","tick_cruce","y_pred","y_reg","p","golpe_pred","s"]
-
-    todos_x = d.juego["ball_x"].to_numpy()
-    todos_y = d.juego["ball_y"].to_numpy()
+    """Predicción del cruce de cada vuelo que termina en golpe o fallo."""
+    columnas = [
+        "vuelo",
+        "receptor",
+        "final",
+        "tick_cruce",
+        "y_pred",
+        "y_reg",
+        "p",
+        "golpe_pred",
+        "s",
+    ]
+    ball_x = d.juego["ball_x"].to_numpy()
+    ball_y = d.juego["ball_y"].to_numpy()
 
     primer_y_vuelo = {}
-    for i in range(len(d.vuelos)):
-        fila = d.vuelos.iloc[i]
-        if int(fila["n_ticks"]) > 0:
-            indices_fila = filas_vuelo(d, fila)
-            primer_y_vuelo[int(fila["vuelo"])] = float(todos_y[indices_fila][0])
+    for row in d.vuelos.itertuples():
+        if row.n_ticks > 0:
+            primer_y_vuelo[int(row.vuelo)] = float(ball_y[filas_vuelo(d, row)][0])
 
-    col_left = ""
-    col_right = ""
-    for col in d.ticks.columns:
-        if "left" in col:
-            col_left = col
-        if "right" in col:
-            col_right = col
-
-    left_p = {}
-    right_p = {}
-    ticks_col = d.ticks["tick"].to_numpy()
-    vals_left = d.ticks[col_left].to_numpy()
-    vals_right = d.ticks[col_right].to_numpy()
-
-    for i in range(len(d.ticks)):
-        t_actual = int(ticks_col[i])
-        left_p[t_actual] = float(vals_left[i])
-        right_p[t_actual] = float(vals_right[i])
+    col_left = next(c for c in d.ticks.columns if "left" in c)
+    col_right = next(c for c in d.ticks.columns if "right" in c)
+    left_p = dict(zip(d.ticks["tick"], d.ticks[col_left]))
+    right_p = dict(zip(d.ticks["tick"], d.ticks[col_right]))
 
     registros = []
-    for i in range(len(d.vuelos)):
-        v = d.vuelos.iloc[i]
-        final_vuelo = str(v["final"])
-        n_ticks_vuelo = int(v["n_ticks"])
-
-        if final_vuelo != "golpe" and final_vuelo != "fallo":
+    for v in d.vuelos.itertuples():
+        if v.final not in ("golpe", "fallo") or v.n_ticks < 3:
             continue
-        if n_ticks_vuelo < 3:
-            continue
-
         idx = filas_vuelo(d, v)
-        x = todos_x[idx]
-        y = todos_y[idx]
+        x = ball_x[idx]
+        y = ball_y[idx]
         Y, v0, a = desplegar(y)
-
         if math.isnan(v0):
             continue
 
         x0 = float(x[0])
         vx = float(x[1] - x[0])
-
-        receptor = str(v["receptor"])
-        if receptor == "left":
-            plano_x = X_IZQ
-            mapa_raqueta = left_p
-        else:
-            plano_x = X_DER
-            mapa_raqueta = right_p
-
+        plano_x = X_IZQ if v.receptor == "left" else X_DER
         n_star, tau = cruce(x0, vx, plano_x)
-        tick_cruce = int(v["tick_ini"]) + n_star
+        tick_cruce = int(v.tick_ini) + n_star
         y_pred = ordenada_impacto(float(Y[0]), v0, a, n_star, tau)
 
-        num_vuelo = int(v["vuelo"])
-        if final_vuelo == "golpe":
-            if (num_vuelo + 1) in primer_y_vuelo:
-                y_reg = primer_y_vuelo[num_vuelo + 1]
-            else:
-                y_reg = math.nan
+        if v.final == "golpe":
+            y_reg = primer_y_vuelo.get(int(v.vuelo) + 1, math.nan)
         else:
             y_reg = math.nan
 
-        if tick_cruce in mapa_raqueta:
-            p = float(mapa_raqueta[tick_cruce])
-        else:
-            p = math.nan
-
-        if not math.isnan(p) and abs(y_pred - p) <= ALCANCE:
-            golpe_pred = True
-        else:
-            golpe_pred = False
-
+        mapa_raqueta = left_p if v.receptor == "left" else right_p
+        p = float(mapa_raqueta[tick_cruce]) if tick_cruce in mapa_raqueta else math.nan
+        golpe_pred = bool(not math.isnan(p) and abs(y_pred - p) <= ALCANCE)
         s = math.hypot(vx, v0)
 
-        registros.append({"vuelo": num_vuelo,"receptor": receptor,"final": final_vuelo,"tick_cruce": tick_cruce,"y_pred": y_pred,
-        "y_reg": y_reg,"p": p,"golpe_pred": golpe_pred,"s": s,})
+        registros.append(
+            {
+                "vuelo": int(v.vuelo),
+                "receptor": v.receptor,
+                "final": v.final,
+                "tick_cruce": tick_cruce,
+                "y_pred": y_pred,
+                "y_reg": y_reg,
+                "p": p,
+                "golpe_pred": golpe_pred,
+                "s": s,
+            }
+        )
 
-    if len(registros) == 0:
+    if not registros:
         return pd.DataFrame(columns=columnas)
-
     return pd.DataFrame(registros)[columnas]
 
 
@@ -1052,8 +994,8 @@ def _():
 
     Figura con dos paneles, uno junto al otro, con los vuelos que terminan en golpe:
 
-- **Izquierda:** $y^*$ predicha frente a la registrada, con la diagonal $y^* = y$ como referencia.
-- **Derecha:** histograma del error, $y^*$ predicha menos registrada (30 clases). Añade un texto con cuántos fallos cumplen $|y^* - p| > 46$, de cuántos.
+    - **Izquierda:** $y^*$ predicha frente a la registrada, con la diagonal $y^* = y$ como referencia.
+    - **Derecha:** histograma del error, $y^*$ predicha menos registrada (30 clases). Añade un texto con cuántos fallos cumplen $|y^* - p| > 46$, de cuántos.
 
     **Tipo de gráfico:** izquierda, diagrama de dispersión con una recta de referencia; derecha, histograma.
     """)
@@ -1062,47 +1004,43 @@ def _():
 
 @app.function
 def figura_p3(d: Datos) -> plt.Figure:
-    """Dibuja la figura de P3 comparando el impacto predicho y el registrado."""
+    """Figura P3 (ver el enunciado de P3)."""
     p3 = comprobar_p3(d)
-    if len(p3) == 0:
+    if p3.empty:
         return figura_sin_datos("P3. Cruce con la raqueta")
 
-    golpes_raw = p3[p3["final"] == "golpe"]
-    golpes = golpes_raw.dropna(subset=["y_pred", "y_reg"])
-    if len(golpes) == 0:
+    golpes = p3[p3["final"] == "golpe"].dropna(subset=["y_pred", "y_reg"])
+    if golpes.empty:
         return figura_sin_datos("P3. Cruce con la raqueta")
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5))
 
-    y_reg_vals = golpes["y_reg"]
-    y_pred_vals = golpes["y_pred"]
-    ax1.scatter(y_reg_vals, y_pred_vals, s=10, alpha=0.5)
-    ax1.plot([R, H - R], [R, H - R], "k--", linewidth=1.0, label="y* = y")
+    ax1.scatter(golpes["y_reg"], golpes["y_pred"], s=10, alpha=0.5)
+    ax1.plot([R, H - R], [R, H - R], "k--", linewidth=1.0, label=r"$y^* = y$")
     ax1.set_title("Impacto predicho frente a registrado")
     ax1.set_xlabel("Ordenada registrada y (px)")
     ax1.set_ylabel("Ordenada predicha y* (px)")
     ax1.legend()
 
-    error = y_pred_vals - y_reg_vals
+    error = golpes["y_pred"] - golpes["y_reg"]
     ax2.hist(error, bins=30, edgecolor="black", alpha=0.75)
     ax2.set_title("Error en vuelos con golpe (30 clases)")
-    ax2.set_xlabel("Error y* - y (px)")
+    ax2.set_xlabel(r"Error $y^* - y$ (px)")
     ax2.set_ylabel("Frecuencia")
 
     fallos = p3[p3["final"] == "fallo"]
     fallos_validos = fallos.dropna(subset=["y_pred", "p"])
-    diferencia_fallo = (fallos_validos["y_pred"] - fallos_validos["p"]).abs()
-    n_cumplen = int((diferencia_fallo > ALCANCE).sum())
-
-    texto_fallos = (f"Fallos con |y* - p| > {int(ALCANCE)}: {n_cumplen} de {len(fallos)}")
+    n_cumplen = int(
+        ((fallos_validos["y_pred"] - fallos_validos["p"]).abs() > ALCANCE).sum()
+    )
     ax2.text(
         0.05,
         0.95,
-        texto_fallos,
+        f"Fallos con |y* - p| > {int(ALCANCE)}: {n_cumplen} de {len(fallos)}",
         transform=ax2.transAxes,
         va="top",
         ha="left",
-        bbox={"boxstyle": "round", "facecolor": "white", "alpha": 0.85},
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85),
     )
 
     fig.suptitle("P3. Cruce con la raqueta")
@@ -1144,47 +1082,44 @@ def _():
 
 @app.function
 def velocidades(d: Datos) -> pd.DataFrame:
-    """Calcula vx, vy y ay plegadas en cada tick de los vuelos desplegables."""
+    """``vx``, ``vy`` y ``ay`` plegadas en cada tick de los vuelos desplegables."""
     columnas = ["tick", "vuelo", "n", "vx", "vy", "ay"]
-    filas = []
+    tablas = []
+    ball_tick = d.juego["tick"].to_numpy()
+    ball_x = d.juego["ball_x"].to_numpy()
+    ball_y = d.juego["ball_y"].to_numpy()
 
-    todos_tick = d.juego["tick"].to_numpy()
-    todos_x = d.juego["ball_x"].to_numpy()
-    todos_y = d.juego["ball_y"].to_numpy()
-
-    for idx_vuelo in range(len(d.vuelos)):
-        v = d.vuelos.iloc[idx_vuelo]
-        if int(v["n_ticks"]) < 3:
+    for v in d.vuelos.itertuples():
+        if v.n_ticks < 3:
             continue
-
         idx = filas_vuelo(d, v)
-        ticks_vuelo = todos_tick[idx]
-        x = todos_x[idx]
-        y = todos_y[idx]
-
+        x = ball_x[idx]
+        y = ball_y[idx]
         Y, v0, a = desplegar(y)
         if math.isnan(v0):
             continue
 
+        n = np.arange(len(y), dtype=float)
+        k = np.floor((Y - R) / L).astype(int)
+        signo = np.where(k % 2 == 0, 1.0, -1.0)
         vx0 = float(x[1] - x[0])
-        num_vuelo = int(v["vuelo"])
 
-        for n in range(len(y)):
-            franja_k = math.floor((float(Y[n]) - R) / L)
-            if franja_k % 2 == 0:
-                signo = 1.0
-            else:
-                signo = -1.0
+        tablas.append(
+            pd.DataFrame(
+                {
+                    "tick": ball_tick[idx],
+                    "vuelo": int(v.vuelo),
+                    "n": np.arange(len(y), dtype=int),
+                    "vx": np.full(len(y), vx0),
+                    "vy": signo * (v0 + n * a),
+                    "ay": signo * a,
+                }
+            )
+        )
 
-            vy_actual = signo * (v0 + n * a)
-            ay_actual = signo * a
-
-            filas.append({"tick": int(ticks_vuelo[n]),"vuelo": num_vuelo,"n": n,"vx": vx0,"vy": vy_actual,"ay": ay_actual,})
-
-    if len(filas) == 0:
+    if not tablas:
         return pd.DataFrame(columns=columnas)
-
-    return pd.DataFrame(filas)[columnas]
+    return pd.concat(tablas, ignore_index=True)[columnas]
 
 
 @app.cell(hide_code=True)
@@ -1194,9 +1129,9 @@ def _():
 
     Lo que haría un bot en cada tick: estima $v_{y,n}$ y $a_{y,n}$, plegadas, en la **última** observación de `y` usando solo las últimas (como mucho tres). Devuelve `(vy, ay)`:
 
-- con una observación, `(nan, nan)`;
-- con dos, `vy` $= y_1 - y_0$ y `ay` $= 0$;
-- con tres o más, toma las tres últimas y prueba los desdobles de `desplegar`, en el mismo orden; elige el primero que da $a_{y,0} \in \{-\kappa, 0, \kappa\}$ (con tolerancia 1e-9) y devuelve su última diferencia y su $a$, con el signo $(-1)^{k}$ de la última observación. Si ninguno lo cumple, `(nan, nan)`.
+    - con una observación, `(nan, nan)`;
+    - con dos, `vy` $= y_1 - y_0$ y `ay` $= 0$;
+    - con tres o más, toma las tres últimas y prueba los desdobles de `desplegar`, en el mismo orden; elige el primero que da $a_{y,0} \in \{-\kappa, 0, \kappa\}$ (con tolerancia 1e-9) y devuelve su última diferencia y su $a$, con el signo $(-1)^{k}$ de la última observación. Si ninguno lo cumple, `(nan, nan)`.
 
     **Ejemplo:** `estimar_ultimas(np.array([300.0]))` devuelve `(nan, nan)`; `estimar_ultimas(np.array([300.0, 304.0]))`, `(4.0, 0.0)`; y `estimar_ultimas(np.array([300.0, 304.005, 308.015]))`, `(4.01, 0.005)`, salvo redondeo.
     """)
@@ -1204,53 +1139,30 @@ def _():
 
 
 @app.function
-def _reflejar_borde(val: float) -> float:
-    """Refleja un valor respecto al borde inferior o superior."""
-    if val < H / 2.0:
-        return 2.0 * R - val
-    return 2.0 * (H - R) - val
-
-
-@app.function
 def estimar_ultimas(y: np.ndarray) -> tuple[float, float]:
-    """Devuelve (vy, ay) plegadas en el ultimo tick usando como mucho 3 datos."""
-    valores_y = np.asarray(y, dtype=float)
-    n_obs = len(valores_y)
-
+    """``(vy, ay)`` plegadas en la última observación, con las últimas (≤ 3)."""
+    y_arr = np.asarray(y, dtype=float)
+    n_obs = len(y_arr)
     if n_obs < 2:
         return math.nan, math.nan
-
     if n_obs == 2:
-        vy_dos = float(valores_y[1] - valores_y[0])
-        return vy_dos, 0.0
+        return float(y_arr[1] - y_arr[0]), 0.0
 
-    u0 = float(valores_y[-3])
-    u1 = float(valores_y[-2])
-    u2 = float(valores_y[-1])
+    def reflejar(val: float) -> float:
+        return 2.0 * R - val if val < H / 2.0 else 2.0 * (H - R) - val
 
+    u0, u1, u2 = float(y_arr[-3]), float(y_arr[-2]), float(y_arr[-1])
     candidatos = [
         np.array([u0, u1, u2]),
-        np.array([u0, u1, _reflejar_borde(u2)]),
-        np.array([u0, _reflejar_borde(u1), _reflejar_borde(u2)]),
+        np.array([u0, u1, reflejar(u2)]),
+        np.array([u0, reflejar(u1), reflejar(u2)]),
     ]
-
-    valores_a = [-KAPPA, 0.0, KAPPA]
 
     for tres in candidatos:
         _, a = v0_y_a(tres)
-        es_valido = False
-        for objetivo in valores_a:
-            if abs(a - objetivo) <= 1e-9:
-                es_valido = True
-                break
-
-        if es_valido:
-            franja_k = int(math.floor((float(tres[2]) - R) / L))
-            if franja_k % 2 != 0:
-                signo = -1.0
-            else:
-                signo = 1.0
-
+        if any(abs(a - obj) <= 1e-9 for obj in (-KAPPA, 0.0, KAPPA)):
+            k = int(math.floor((tres[2] - R) / L))
+            signo = -1.0 if (k % 2) != 0 else 1.0
             vy = signo * float(tres[2] - tres[1])
             ay = signo * float(a)
             return vy, ay
@@ -1278,45 +1190,34 @@ def _():
 
 @app.function
 def error_estimacion(d: Datos) -> pd.DataFrame:
-    """Calcula el error de estimar_ultimas frente a d.verdad en cada tick."""
+    """Error de ``estimar_ultimas`` frente a ``d.verdad`` en cada tick."""
     columnas = ["tick", "n", "error_vy", "error_ay"]
-    todos_tick = d.juego["tick"].to_numpy()
-    todos_y = d.juego["ball_y"].to_numpy()
-
-    verdad_ticks = d.verdad["tick"].to_numpy()
-    verdad_ball_vy = d.verdad["ball_vy"].to_numpy()
-    verdad_ball_ay = d.verdad["ball_ay"].to_numpy()
-
-    verdad_vy = {}
-    verdad_ay = {}
-    for i in range(len(d.verdad)):
-        t_verdad = int(verdad_ticks[i])
-        verdad_vy[t_verdad] = float(verdad_ball_vy[i])
-        verdad_ay[t_verdad] = float(verdad_ball_ay[i])
+    ball_tick = d.juego["tick"].to_numpy()
+    ball_y = d.juego["ball_y"].to_numpy()
+    verdad_vy = dict(zip(d.verdad["tick"], d.verdad["ball_vy"]))
+    verdad_ay = dict(zip(d.verdad["tick"], d.verdad["ball_ay"]))
 
     registros = []
-    for idx_vuelo in range(len(d.vuelos)):
-        v = d.vuelos.iloc[idx_vuelo]
-        if int(v["n_ticks"]) < 2:
+    for v in d.vuelos.itertuples():
+        if v.n_ticks < 2:
             continue
-
         idx = filas_vuelo(d, v)
-        ticks_vuelo = todos_tick[idx]
-        y = todos_y[idx]
-
+        ticks = ball_tick[idx]
+        y = ball_y[idx]
         for n in range(1, len(y)):
-            sub_y = y[: n + 1]
-            vy_est, ay_est = estimar_ultimas(sub_y)
-            t_actual = int(ticks_vuelo[n])
+            vy_est, ay_est = estimar_ultimas(y[: n + 1])
+            t = int(ticks[n])
+            registros.append(
+                {
+                    "tick": t,
+                    "n": n,
+                    "error_vy": abs(vy_est - float(verdad_vy[t])),
+                    "error_ay": abs(ay_est - float(verdad_ay[t])),
+                }
+            )
 
-            err_vy = abs(vy_est - verdad_vy[t_actual])
-            err_ay = abs(ay_est - verdad_ay[t_actual])
-
-            registros.append({"tick": t_actual,"n": n,"error_vy": err_vy,"error_ay": err_ay})
-
-    if len(registros) == 0:
+    if not registros:
         return pd.DataFrame(columns=columnas)
-
     return pd.DataFrame(registros)[columnas]
 
 
@@ -1334,37 +1235,30 @@ def _():
 
 @app.function
 def figura_p4(d: Datos) -> plt.Figure:
-    """Dibuja el error maximo de estimacion de vy y ay segun los ticks n."""
+    """Figura P4 (ver el enunciado de P4)."""
     err = error_estimacion(d)
-    if len(err) == 0:
+    if err.empty:
         return figura_sin_datos("P4. Velocidades plegadas y verdad del motor")
 
-    ns = []
-    max_vy = []
-    max_ay = []
-
-    for n in range(1, 31):
-        sub_n = err[err["n"] == n]
-        if len(sub_n) == 0:
-            continue
-
-        err_vy_n = float(sub_n["error_vy"].max())
-        err_ay_n = float(sub_n["error_ay"].max())
-
-        ns.append(n)
-        max_vy.append(max(err_vy_n, 1e-16))
-        max_ay.append(max(err_ay_n, 1e-16))
-
-    if len(ns) == 0:
+    sub = err[(err["n"] >= 1) & (err["n"] <= 30)]
+    if sub.empty:
         return figura_sin_datos("P4. Velocidades plegadas y verdad del motor")
+
+    grp = (
+        sub.groupby("n", as_index=False)
+        .agg(max_vy=("error_vy", "max"), max_ay=("error_ay", "max"))
+        .sort_values("n")
+    )
+    y_vy = np.maximum(grp["max_vy"].to_numpy(), 1e-16)
+    y_ay = np.maximum(grp["max_ay"].to_numpy(), 1e-16)
 
     fig, ax = plt.subplots(figsize=(9, 4.5))
-    ax.plot(ns, max_vy, "o-", markersize=4, label="Max. error vy")
-    ax.plot(ns, max_ay, "s-", markersize=4, label="Max. error ay")
+    ax.plot(grp["n"], y_vy, "o-", markersize=4, label=r"Máx. error $v_{y,n}$")
+    ax.plot(grp["n"], y_ay, "s-", markersize=4, label=r"Máx. error $a_{y,n}$")
     ax.set_yscale("log")
-    ax.set_title("P4. Error maximo de estimacion frente a ticks desde el golpe")
+    ax.set_title("P4. Error máximo de estimación frente a ticks desde el golpe")
     ax.set_xlabel("n (ticks desde el golpe)")
-    ax.set_ylabel("Error absoluto maximo")
+    ax.set_ylabel("Error absoluto máximo")
     ax.legend()
     fig.tight_layout()
     return fig
@@ -1407,16 +1301,18 @@ def _():
 
     **Ejemplos:**
 
-- `intervalo_wilson(16, 27)` devuelve `(0.4073, 0.7549)`, aproximadamente: el que saca ganó 16 de los 27 puntos de la partida de ejemplo ($\hat p = 0{,}593$), pero los datos son compatibles con que no haya ventaja ($p = 0{,}5$).
-- `intervalo_wilson(0, 365)` devuelve `(0.0, 0.0104)`: aunque no haya ningún fallo en 365 vuelos lentos, el intervalo admite hasta un 1 % de fallos (Wald daría $[0, 0]$).
-- `intervalo_wilson(8, 117)` devuelve `(0.0351, 0.1291)`.
+    - `intervalo_wilson(16, 27)` devuelve `(0.4073, 0.7549)`, aproximadamente: el que saca ganó 16 de los 27 puntos de la partida de ejemplo ($\hat p = 0{,}593$), pero los datos son compatibles con que no haya ventaja ($p = 0{,}5$).
+    - `intervalo_wilson(0, 365)` devuelve `(0.0, 0.0104)`: aunque no haya ningún fallo en 365 vuelos lentos, el intervalo admite hasta un 1 % de fallos (Wald daría $[0, 0]$).
+    - `intervalo_wilson(8, 117)` devuelve `(0.0351, 0.1291)`.
     """)
     return
 
 
 @app.function
-def intervalo_wilson(k: np.ndarray, n: np.ndarray, z: float = 1.96) -> tuple[np.ndarray, np.ndarray]:
-    """Calcula el intervalo de Wilson para un solo caso de k exitos en n."""
+def intervalo_wilson(
+    k: np.ndarray, n: np.ndarray, z: float = 1.96
+) -> tuple[np.ndarray, np.ndarray]:
+    """Intervalo de Wilson: ``(inferior, superior)`` para ``k`` éxitos en ``n``."""
     es_escalar = np.isscalar(k) and np.isscalar(n)
     k_arr = np.asarray(k, dtype=float)
     n_arr = np.asarray(n, dtype=float)
@@ -1449,11 +1345,11 @@ def _():
 
     Devuelve un `DataFrame` con una fila por golpe entre dos vuelos desplegables del mismo intercambio (los usan S2 y S3), con las columnas:
 
-- **`tick`:** el de la primera fila del vuelo nuevo;
-- **`golpeador`:** `"left"` o `"right"`, el receptor del vuelo que termina;
-- **`u`:** punto de impacto en la raqueta, $u = (y^* - p)/46$, con $y^*$ la `ball_y` de esa fila y $p$ la raqueta del golpeador en ella: $-1$ es el borde superior, $0$ el centro y $1$ el borde inferior;
-- **`c`:** comando del golpeador en el tick anterior: $-1$ `UP`, $0$ `STAY` y $1$ `DOWN`;
-- **`s_antes`**, **`s_despues`:** la velocidad de intercambio $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$ de los dos vuelos.
+    - **`tick`:** el de la primera fila del vuelo nuevo;
+    - **`golpeador`:** `"left"` o `"right"`, el receptor del vuelo que termina;
+    - **`u`:** punto de impacto en la raqueta, $u = (y^* - p)/46$, con $y^*$ la `ball_y` de esa fila y $p$ la raqueta del golpeador en ella: $-1$ es el borde superior, $0$ el centro y $1$ el borde inferior;
+    - **`c`:** comando del golpeador en el tick anterior: $-1$ `UP`, $0$ `STAY` y $1$ `DOWN`;
+    - **`s_antes`**, **`s_despues`:** la velocidad de intercambio $s = \sqrt{v_{x,0}^2 + v_{y,0}^2}$ de los dos vuelos.
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
@@ -1468,71 +1364,63 @@ def _():
 
 @app.function
 def golpes(d: Datos) -> pd.DataFrame:
-    """Devuelve una fila por golpe entre dos vuelos desplegables de un intercambio."""
+    """Una fila por golpe entre dos vuelos desplegables del mismo intercambio."""
     columnas = ["tick", "golpeador", "u", "c", "s_antes", "s_despues"]
-    todos_x = np.asarray(d.juego["ball_x"], dtype=float)
-    todos_y = np.asarray(d.juego["ball_y"], dtype=float)
+    ball_x = d.juego["ball_x"].to_numpy()
+    ball_y = d.juego["ball_y"].to_numpy()
 
     left_cols = [c for c in d.ticks.columns if "left" in c]
     right_cols = [c for c in d.ticks.columns if "right" in c]
+    col_p_left = next(
+        (
+            c
+            for c in left_cols
+            if pd.api.types.is_numeric_dtype(d.ticks[c]) and d.ticks[c].abs().max() > 2
+        ),
+        left_cols[0],
+    )
+    col_c_left = next((c for c in left_cols if c != col_p_left), left_cols[-1])
+    col_p_right = next(
+        (
+            c
+            for c in right_cols
+            if pd.api.types.is_numeric_dtype(d.ticks[c]) and d.ticks[c].abs().max() > 2
+        ),
+        right_cols[0],
+    )
+    col_c_right = next((c for c in right_cols if c != col_p_right), right_cols[-1])
 
-    col_p_left = left_cols[0]
-    for c in left_cols:
-        if pd.api.types.is_numeric_dtype(d.ticks[c]) and float(d.ticks[c].abs().max()) > 2.0:
-            col_p_left = c
-            break
-
-    col_p_right = right_cols[0]
-    for c in right_cols:
-        if pd.api.types.is_numeric_dtype(d.ticks[c]) and float(d.ticks[c].abs().max()) > 2.0:
-            col_p_right = c
-            break
-
-    col_c_left = left_cols[-1] if left_cols[-1] != col_p_left else left_cols[0]
-    col_c_right = right_cols[-1] if right_cols[-1] != col_p_right else right_cols[0]
+    p_left = dict(zip(d.ticks["tick"], d.ticks[col_p_left]))
+    c_left = dict(zip(d.ticks["tick"], d.ticks[col_c_left]))
+    p_right = dict(zip(d.ticks["tick"], d.ticks[col_p_right]))
+    c_right = dict(zip(d.ticks["tick"], d.ticks[col_c_right]))
 
     mapa_cmd = {"UP": -1, "STAY": 0, "DOWN": 1}
-    p_left, c_left, p_right, c_right = {}, {}, {}, {}
 
-    for i in range(len(d.ticks)):
-        t = int(d.ticks["tick"].iloc[i])
-        p_left[t] = float(d.ticks[col_p_left].iloc[i])
-        p_right[t] = float(d.ticks[col_p_right].iloc[i])
-
-        cl = d.ticks[col_c_left].iloc[i]
-        if isinstance(cl, str):
-            cl_limpio = cl.strip().upper()
-            c_left[t] = mapa_cmd[cl_limpio] if cl_limpio in mapa_cmd else int(cl_limpio)
-        else:
-            c_left[t] = int(cl)
-
-        cr = d.ticks[col_c_right].iloc[i]
-        if isinstance(cr, str):
-            cr_limpio = cr.strip().upper()
-            c_right[t] = mapa_cmd[cr_limpio] if cr_limpio in mapa_cmd else int(cr_limpio)
-        else:
-            c_right[t] = int(cr)
+    def parse_cmd(val) -> int:
+        if isinstance(val, str):
+            s = val.strip().upper()
+            return mapa_cmd[s] if s in mapa_cmd else int(s)
+        return int(val)
 
     info_vuelos = {}
-    for i in range(len(d.vuelos)):
-        if int(d.vuelos["n_ticks"].iloc[i]) < 3:
+    for v in d.vuelos.itertuples():
+        if v.n_ticks < 3:
             continue
-        idx = filas_vuelo(d, d.vuelos.iloc[i])
-        x = todos_x[idx]
-        y = todos_y[idx]
+        idx = filas_vuelo(d, v)
+        x = ball_x[idx]
+        y = ball_y[idx]
         _, v0, _ = desplegar(y)
-        if math.isnan(float(v0)):
+        if math.isnan(v0):
             continue
         vx = float(x[1] - x[0])
-        num = int(d.vuelos["vuelo"].iloc[i])
-        inter = d.vuelos["intercambio"].iloc[i] if "intercambio" in d.vuelos.columns else None
-        info_vuelos[num] = {
-            "tick_ini": int(d.vuelos["tick_ini"].iloc[i]),
+        info_vuelos[int(v.vuelo)] = {
+            "tick_ini": int(v.tick_ini),
             "y0": float(y[0]),
-            "s": math.sqrt(vx * vx + float(v0) * float(v0)),
-            "receptor": str(d.vuelos["receptor"].iloc[i]),
-            "final": str(d.vuelos["final"].iloc[i]),
-            "intercambio": inter,
+            "s": math.hypot(vx, v0),
+            "receptor": v.receptor,
+            "final": v.final,
+            "intercambio": getattr(v, "intercambio", None),
         }
 
     registros = []
@@ -1544,15 +1432,28 @@ def golpes(d: Datos) -> pd.DataFrame:
         if v1["final"] != "golpe" or v1["intercambio"] != v2["intercambio"]:
             continue
 
-        tick = int(v2["tick_ini"])
-        golpeador = str(v1["receptor"])
-        p = float(p_left[tick]) if golpeador == "left" else float(p_right[tick])
-        c = int(c_left[tick - 1]) if golpeador == "left" else int(c_right[tick - 1])
-        u = (float(v2["y0"]) - p) / ALCANCE
+        tick = v2["tick_ini"]
+        golpeador = v1["receptor"]
+        if golpeador == "left":
+            p = float(p_left[tick])
+            c = parse_cmd(c_left[tick - 1])
+        else:
+            p = float(p_right[tick])
+            c = parse_cmd(c_right[tick - 1])
 
-        registros.append({"tick": tick,"golpeador": golpeador,"u": u,"c": c,"s_antes": float(v1["s"]),"s_despues": float(v2["s"])})
+        u = (v2["y0"] - p) / ALCANCE
+        registros.append(
+            {
+                "tick": tick,
+                "golpeador": golpeador,
+                "u": u,
+                "c": c,
+                "s_antes": v1["s"],
+                "s_despues": v2["s"],
+            }
+        )
 
-    if len(registros) == 0:
+    if not registros:
         return pd.DataFrame(columns=columnas)
     return pd.DataFrame(registros)[columnas]
 
@@ -1573,50 +1474,49 @@ def _():
 
 @app.function
 def figura_s1(d: Datos) -> plt.Figure:
-    """Dibuja un diagrama de cajas de golpes por intercambio segun el ganador."""
+    """S1 (base). Golpes por intercambio según quién ganó el punto."""
     df = d.intercambios.copy()
     col_hits = "hits" if "hits" in df.columns else "golpes"
     col_ganador = "ganador" if "ganador" in df.columns else "winner"
 
     if "punto" in df.columns:
-        df = df[df["punto"].astype(bool)].copy()
+        df = df[df["punto"].astype(bool)]
+    df = df[df[col_ganador].isin(["left", "right"])]
 
-    df = df[(df[col_ganador] == "left") | (df[col_ganador] == "right")].copy()
-    if len(df) == 0:
+    if df.empty:
         return figura_sin_datos("S1. Golpes por intercambio")
 
-    nombres = {"left": "left", "right": "right"}
-    if "bots" in d.__dict__:
-        bots = d.bots
-        if isinstance(bots, dict):
-            for lado in ["left", "right"]:
-                if lado in bots:
-                    dato = bots[lado]
-                    if isinstance(dato, dict) and "nombre" in dato:
-                        nombres[lado] = str(dato["nombre"])
-                    elif isinstance(dato, dict) and "name" in dato:
-                        nombres[lado] = str(dato["name"])
-                    elif dato is not None:
-                        nombres[lado] = str(dato)
-        elif isinstance(bots, pd.DataFrame) and "lado" in bots.columns and "nombre" in bots.columns:
-            for lado in ["left", "right"]:
-                filas = bots.loc[bots["lado"] == lado, "nombre"]
-                if len(filas) > 0:
-                    nombres[lado] = str(filas.iloc[0])
+    def nombre_bot(lado: str) -> str:
+        bots = getattr(d, "bots", None)
+        if isinstance(bots, dict) and lado in bots:
+            val = bots[lado]
+            if isinstance(val, dict):
+                return str(val.get("nombre") or val.get("name") or lado)
+            return str(val)
+        if isinstance(bots, pd.DataFrame):
+            if "lado" in bots.columns and "nombre" in bots.columns:
+                m = bots.loc[bots["lado"] == lado, "nombre"]
+                if not m.empty:
+                    return str(m.iloc[0])
+            if lado in bots.index and "nombre" in bots.columns:
+                return str(bots.loc[lado, "nombre"])
+            if lado in bots.columns and len(bots) > 0:
+                return str(bots[lado].iloc[0])
+        return lado
 
     cajas = []
     etiquetas = []
     for lado in ["left", "right"]:
-        vals = df.loc[df[col_ganador] == lado, col_hits]
+        vals = df.loc[df[col_ganador] == lado, col_hits].to_numpy()
         if len(vals) > 0:
             cajas.append(vals)
-            etiquetas.append(f"{nombres[lado]} ({len(vals)} puntos)")
+            etiquetas.append(f"{nombre_bot(lado)} ({len(vals)} puntos)")
 
     fig, ax = plt.subplots(figsize=(8, 4.5))
     ax.boxplot(cajas)
     ax.set_xticklabels(etiquetas)
-    ax.set_title("S1. Golpes por intercambio segun el ganador del punto")
-    ax.set_ylabel("Numero de golpes (hits)")
+    ax.set_title("S1. Golpes por intercambio según el ganador del punto")
+    ax.set_ylabel("Número de golpes (hits)")
     fig.tight_layout()
     return fig
 
@@ -1643,36 +1543,51 @@ def _():
 
 @app.function
 def figura_s2(d: Datos) -> plt.Figure:
-    """Dibuja histogramas del punto de impacto u para cada bot."""
+    """S2 (base). Punto de impacto u de cada bot.
+
+    Histogramas, un panel por bot, con los mismos intervalos en [-1, 1]
+    (20 clases); el título de cada panel da la media y la desviación típica.
+    """
     df = golpes(d)
-    if len(df) == 0:
+    if df.empty:
         return figura_sin_datos("S2. Punto de impacto")
 
-    nombres = {"left": "left", "right": "right"}
-    if "bots" in d.__dict__ and isinstance(d.bots, dict):
-        for lado in ["left", "right"]:
-            if lado in d.bots:
-                nombres[lado] = str(d.bots[lado])
+    def nombre_bot(lado: str) -> str:
+        bots = getattr(d, "bots", None)
+        obj = None
+        if isinstance(bots, dict) and lado in bots:
+            obj = bots[lado]
+        elif hasattr(bots, lado):
+            obj = getattr(bots, lado)
+        elif isinstance(bots, pd.DataFrame):
+            if "lado" in bots.columns and "nombre" in bots.columns:
+                m = bots.loc[bots["lado"] == lado, "nombre"]
+                if not m.empty:
+                    return str(m.iloc[0])
+            if lado in bots.index and "nombre" in bots.columns:
+                return str(bots.loc[lado, "nombre"])
+            if lado in bots.columns and len(bots) > 0:
+                return str(bots[lado].iloc[0])
+        if obj is not None:
+            if isinstance(obj, dict):
+                return str(obj.get("nombre") or obj.get("name") or lado)
+            for attr in ("nombre", "name"):
+                if hasattr(obj, attr):
+                    return str(getattr(obj, attr))
+            return str(obj)
+        return lado
 
     bins = np.linspace(-1.0, 1.0, 21)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True, sharey=True)
-    lados = ["left", "right"]
 
-    for i in range(len(lados)):
-        lado = lados[i]
-        u_vals = df.loc[df["golpeador"] == lado, "u"].dropna()
-        axes[i].hist(u_vals, bins=bins, edgecolor="black", alpha=0.75)
-
-        if len(u_vals) > 0:
-            media = float(u_vals.mean())
-            desv = float(np.std(u_vals))
-        else:
-            media = math.nan
-            desv = math.nan
-
-        axes[i].set_title(f"{nombres[lado]} (media = {media:.3f}, dt = {desv:.3f})")
-        axes[i].set_xlabel("Punto de impacto u")
-        axes[i].set_xlim(-1.0, 1.0)
+    for ax, lado in zip(axes, ["left", "right"]):
+        u = df.loc[df["golpeador"] == lado, "u"].dropna().to_numpy()
+        ax.hist(u, bins=bins, edgecolor="black", alpha=0.75)
+        media = float(np.mean(u)) if len(u) > 0 else math.nan
+        desv = float(np.std(u)) if len(u) > 0 else math.nan
+        ax.set_title(f"{nombre_bot(lado)} (media = {media:.3f}, dt = {desv:.3f})")
+        ax.set_xlabel("Punto de impacto u")
+        ax.set_xlim(-1.0, 1.0)
 
     axes[0].set_ylabel("Frecuencia")
     fig.suptitle("S2. Punto de impacto u por bot")
@@ -1697,8 +1612,8 @@ def _():
 
     Figura con dos paneles, uno junto al otro:
 
-- **Izquierda:** la razón $s_\text{después}/s_\text{antes}$ de cada golpe frente a $|u|$, con la recta ajustada por mínimos cuadrados (`np.polyfit` de grado 1), con su ecuación en la leyenda, y la recta teórica $1{,}05\,(1 + 0{,}05\,|u|)$, discontinua.
-- **Derecha:** los residuos del ajuste frente a $|u|$.
+    - **Izquierda:** la razón $s_\text{después}/s_\text{antes}$ de cada golpe frente a $|u|$, con la recta ajustada por mínimos cuadrados (`np.polyfit` de grado 1), con su ecuación en la leyenda, y la recta teórica $1{,}05\,(1 + 0{,}05\,|u|)$, discontinua.
+    - **Derecha:** los residuos del ajuste frente a $|u|$.
 
     **Tipo de gráfico:** izquierda, diagrama de dispersión con dos rectas; derecha, diagrama de dispersión.
     """)
@@ -1761,12 +1676,12 @@ def _():
 
     Agrupa los vuelos de `comprobar_p3` (golpes y fallos de los dos bots) en `clases` intervalos de igual anchura de la velocidad `s`, con `pd.cut`. Devuelve un `DataFrame` con una fila por clase con al menos un vuelo y las columnas:
 
-- **`clase`:** el intervalo;
-- **`centro`:** su punto medio;
-- **`n`:** número de vuelos;
-- **`fallos`:** número de fallos;
-- **`p`:** `fallos / n`;
-- **`inferior`**, **`superior`:** el intervalo de Wilson del 95 %.
+    - **`clase`:** el intervalo;
+    - **`centro`:** su punto medio;
+    - **`n`:** número de vuelos;
+    - **`fallos`:** número de fallos;
+    - **`p`:** `fallos / n`;
+    - **`inferior`**, **`superior`:** el intervalo de Wilson del 95 %.
 
     **Ejemplo:** con la partida de ejemplo devuelve (redondeado):
 
@@ -1784,49 +1699,30 @@ def _():
 
 @app.function
 def tasa_fallos(d: Datos, clases: int = 6) -> pd.DataFrame:
-    """Calcula la proporcion de fallos y su intervalo por clase de velocidad."""
+    """Proporción de fallos según la velocidad de intercambio (para S5)."""
     columnas = ["clase", "centro", "n", "fallos", "p", "inferior", "superior"]
     p3 = comprobar_p3(d).dropna(subset=["s"]).copy()
-    if len(p3) == 0:
+    if p3.empty:
         return pd.DataFrame(columns=columnas)
 
-    s_vals = [float(p3["s"].iloc[i]) for i in range(len(p3))]
-    s_min = min(s_vals)
-    s_max = max(s_vals)
-    if s_max == s_min:
-        s_max = s_min + 1.0
-    ancho = (s_max - s_min) / clases
+    p3["es_fallo"] = (p3["final"] == "fallo").astype(int)
+    p3["clase"] = pd.cut(p3["s"], bins=clases)
 
-    filas = []
-    for c_i in range(clases):
-        izq = s_min + c_i * ancho
-        der = s_min + (c_i + 1) * ancho
-        n_c = 0
-        f_c = 0
-        for i in range(len(p3)):
-            s_i = float(p3["s"].iloc[i])
-            en_clase = (s_i >= izq and s_i < der) or (c_i == clases - 1 and s_i == der)
-            if en_clase:
-                n_c = n_c + 1
-                if str(p3["final"].iloc[i]) == "fallo":
-                    f_c = f_c + 1
-        if n_c > 0:
-            inf_c, sup_c = intervalo_wilson(f_c, n_c)
-            filas.append(
-                {
-                    "clase": f"[{izq:.3f}, {der:.3f}]",
-                    "centro": float((izq + der) / 2.0),
-                    "n": n_c,
-                    "fallos": f_c,
-                    "p": float(f_c / n_c),
-                    "inferior": float(inf_c),
-                    "superior": float(sup_c),
-                }
-            )
-
-    if len(filas) == 0:
+    grp = (
+        p3.groupby("clase", observed=True)
+        .agg(n=("es_fallo", "count"), fallos=("es_fallo", "sum"))
+        .reset_index()
+    )
+    grp = grp[grp["n"] > 0].copy()
+    if grp.empty:
         return pd.DataFrame(columns=columnas)
-    return pd.DataFrame(filas)[columnas]
+
+    grp["centro"] = grp["clase"].apply(lambda iv: float(iv.mid)).astype(float)
+    grp["p"] = grp["fallos"] / grp["n"]
+    inf, sup = intervalo_wilson(grp["fallos"].to_numpy(), grp["n"].to_numpy())
+    grp["inferior"] = inf
+    grp["superior"] = sup
+    return grp[columnas]
 
 
 @app.cell(hide_code=True)
@@ -1843,50 +1739,33 @@ def _():
 
 @app.function
 def figura_s5(d: Datos) -> plt.Figure:
-    """Dibuja barras de proporcion de fallos por velocidad con intervalo."""
+    """S5 (base). Proporción de fallos según la velocidad (barras con IC)."""
     df = tasa_fallos(d)
-    if len(df) == 0:
-        return figura_sin_datos("S5. Fallos segun la velocidad")
+    if df.empty:
+        return figura_sin_datos("S5. Fallos según la velocidad")
 
-    n_filas = len(df)
-    x = np.arange(n_filas)
-
-    p_vals = []
-    err_inf = []
-    err_sup = []
-    etiquetas = []
-    n_vals = []
-    sup_vals = []
-
-    for i in range(n_filas):
-        p_i = float(df["p"].iloc[i])
-        inf_i = float(df["inferior"].iloc[i])
-        sup_i = float(df["superior"].iloc[i])
-
-        p_vals.append(p_i)
-        err_inf.append(max(0.0, p_i - inf_i))
-        err_sup.append(max(0.0, sup_i - p_i))
-        etiquetas.append(str(df["clase"].iloc[i]))
-        n_vals.append(int(df["n"].iloc[i]))
-        sup_vals.append(sup_i)
+    x = np.arange(len(df))
+    p = df["p"].to_numpy()
+    yerr_inf = np.maximum(0.0, p - df["inferior"].to_numpy())
+    yerr_sup = np.maximum(0.0, df["superior"].to_numpy() - p)
+    etiquetas = [str(c) for c in df["clase"]]
 
     fig, ax = plt.subplots(figsize=(10, 4.8))
     barras = ax.bar(
         x,
-        p_vals,
-        yerr=[err_inf, err_sup],
+        p,
+        yerr=[yerr_inf, yerr_sup],
         capsize=4,
         edgecolor="black",
         alpha=0.8,
     )
 
-    for i in range(n_filas):
-        bar = barras[i]
-        y_pos = max(float(bar.get_height()), sup_vals[i]) + 0.02
+    for bar, n_val, sup_val in zip(barras, df["n"], df["superior"]):
+        y_pos = max(bar.get_height(), float(sup_val)) + 0.02
         ax.text(
-            float(bar.get_x()) + float(bar.get_width()) / 2.0,
+            bar.get_x() + bar.get_width() / 2.0,
             y_pos,
-            f"n={n_vals[i]}",
+            f"n={int(n_val)}",
             ha="center",
             va="bottom",
             fontsize=9,
@@ -1894,10 +1773,10 @@ def figura_s5(d: Datos) -> plt.Figure:
 
     ax.set_xticks(x)
     ax.set_xticklabels(etiquetas, rotation=15)
-    ax.set_ylim(0.0, max(1.05, max(sup_vals) + 0.12))
-    ax.set_title("S5. Proporcion de fallos segun la velocidad de intercambio (IC 95 %)")
+    ax.set_ylim(0.0, max(1.05, float(df["superior"].max()) + 0.12))
+    ax.set_title("S5. Proporción de fallos según la velocidad de intercambio (IC 95 %)")
     ax.set_xlabel("Velocidad de intercambio s (px/tick)")
-    ax.set_ylabel("Proporcion de fallos")
+    ax.set_ylabel("Proporción de fallos")
     fig.tight_layout()
     return fig
 
@@ -1989,49 +1868,73 @@ def _():
 
 @app.function
 def recorrido(d: Datos) -> pd.DataFrame:
-    """Calcula la distancia recorrida por cada raqueta en cada vuelo."""
+    """Distancia que recorre cada raqueta en cada vuelo (para S7)."""
     columnas = ["vuelo", "bot", "distancia"]
 
-    nombres = {"left": "left", "right": "right"}
-    for lado in ["left", "right"]:
-        if "bots" in d.__dict__ and isinstance(d.bots, dict) and lado in d.bots:
-            nombres[lado] = str(d.bots[lado])
+    def nombre_bot(lado: str) -> str:
+        for attr in (f"bot_{lado}", f"{lado}_bot", lado):
+            val = getattr(d, attr, None)
+            if isinstance(val, str) and val:
+                return val
+        bots = getattr(d, "bots", None)
+        if isinstance(bots, dict) and lado in bots:
+            v = bots[lado]
+            return (
+                str(v.get("nombre") or v.get("name") or lado)
+                if isinstance(v, dict)
+                else str(v)
+            )
+        if isinstance(bots, (list, tuple)) and len(bots) >= 2:
+            return str(bots[0] if lado == "left" else bots[1])
+        if isinstance(bots, pd.DataFrame):
+            if "lado" in bots.columns and "nombre" in bots.columns:
+                m = bots.loc[bots["lado"] == lado, "nombre"]
+                if not m.empty:
+                    return str(m.iloc[0])
+            if lado in bots.index and "nombre" in bots.columns:
+                return str(bots.loc[lado, "nombre"])
+            if lado in bots.columns and len(bots) > 0:
+                return str(bots[lado].iloc[0])
+        if bots is not None and hasattr(bots, lado):
+            v = getattr(bots, lado)
+            return str(getattr(v, "nombre", getattr(v, "name", v)))
+        for df_attr in ("juego", "intercambios", "vuelos", "ticks"):
+            df_tmp = getattr(d, df_attr, None)
+            if isinstance(df_tmp, pd.DataFrame):
+                for col in df_tmp.columns:
+                    if lado in col and "bot" in col and len(df_tmp) > 0:
+                        return str(df_tmp[col].iloc[0])
+        return lado
 
     left_cols = [c for c in d.juego.columns if "left" in c]
     right_cols = [c for c in d.juego.columns if "right" in c]
+    col_p_left = next(
+        (
+            c
+            for c in left_cols
+            if pd.api.types.is_numeric_dtype(d.juego[c]) and d.juego[c].abs().max() > 2
+        ),
+        left_cols[0],
+    )
+    col_p_right = next(
+        (
+            c
+            for c in right_cols
+            if pd.api.types.is_numeric_dtype(d.juego[c]) and d.juego[c].abs().max() > 2
+        ),
+        right_cols[0],
+    )
 
-    col_p_left = left_cols[0]
-    for c in left_cols:
-        if pd.api.types.is_numeric_dtype(d.juego[c]) and float(d.juego[c].abs().max()) > 2.0:
-            col_p_left = c
-            break
-
-    col_p_right = right_cols[0]
-    for c in right_cols:
-        if pd.api.types.is_numeric_dtype(d.juego[c]) and float(d.juego[c].abs().max()) > 2.0:
-            col_p_right = c
-            break
-
-    lados_cols = [("left", col_p_left), ("right", col_p_right)]
     registros = []
+    for lado, col_p in [("left", col_p_left), ("right", col_p_right)]:
+        bot = nombre_bot(lado)
+        p_all = d.juego[col_p].to_numpy(dtype=float)
+        for v in d.vuelos.itertuples():
+            p = p_all[filas_vuelo(d, v)]
+            dist = float(np.sum(np.abs(np.diff(p)))) if len(p) >= 2 else 0.0
+            registros.append({"vuelo": int(v.vuelo), "bot": bot, "distancia": dist})
 
-    for lado, col_p in lados_cols:
-        bot = nombres[lado]
-        p_all = np.asarray(d.juego[col_p], dtype=float)
-
-        for i in range(len(d.vuelos)):
-            fila_v = d.vuelos.iloc[i]
-            idx = filas_vuelo(d, fila_v)
-            p = p_all[idx]
-
-            dist = 0.0
-            if len(p) >= 2:
-                for k in range(1, len(p)):
-                    dist = dist + abs(float(p[k]) - float(p[k - 1]))
-
-            registros.append({"vuelo": int(fila_v["vuelo"]),"bot": bot,"distancia": float(dist)})
-
-    if len(registros) == 0:
+    if not registros:
         return pd.DataFrame(columns=columnas)
     return pd.DataFrame(registros)[columnas]
 
@@ -2043,8 +1946,8 @@ def _():
 
     Figura con dos paneles, uno junto al otro:
 
-- **Izquierda:** frecuencia relativa de cada comando (`UP`, `STAY` y `DOWN`) de cada bot en las filas de `d.juego`, con las barras de los dos bots agrupadas por comando y una leyenda.
-- **Derecha:** distribución de la distancia recorrida por la raqueta de cada bot en cada vuelo (de `recorrido`), con la mediana marcada.
+    - **Izquierda:** frecuencia relativa de cada comando (`UP`, `STAY` y `DOWN`) de cada bot en las filas de `d.juego`, con las barras de los dos bots agrupadas por comando y una leyenda.
+    - **Derecha:** distribución de la distancia recorrida por la raqueta de cada bot en cada vuelo (de `recorrido`), con la mediana marcada.
 
     **Tipo de gráfico:** izquierda, diagrama de barras agrupadas; derecha, diagrama de violín.
     """)
@@ -2053,86 +1956,64 @@ def _():
 
 @app.function
 def figura_s7(d: Datos) -> plt.Figure:
-    """Dibuja frecuencias de comandos y distancias por vuelo de cada bot."""
+    """S7 (base). Comportamiento de cada bot.
+
+    Izquierda: barras agrupadas con la frecuencia relativa de UP, STAY y DOWN
+    de cada bot (filas ``playing``). Derecha: diagrama de violín de la
+    distancia que recorre cada raqueta en cada vuelo.
+    """
     rec = recorrido(d)
-    if len(rec) == 0 or len(d.juego) == 0:
+    if rec.empty or d.juego.empty:
         return figura_sin_datos("S7. Comportamiento de cada bot")
 
     df_juego = d.juego
-    if "state" in df_juego.columns:
-        df_juego = df_juego[df_juego["state"] == "playing"].copy()
-    if len(df_juego) == 0:
-        df_juego = d.juego
-
-    left_cols = []
-    right_cols = []
-    for col in df_juego.columns:
-        if "left" in col:
-            left_cols.append(col)
-        if "right" in col:
-            right_cols.append(col)
-
-    col_c_left = left_cols[-1]
-    for c in left_cols:
-        if not (pd.api.types.is_numeric_dtype(df_juego[c]) and float(df_juego[c].abs().max()) > 2.0):
-            col_c_left = c
-            break
-
-    col_c_right = right_cols[-1]
-    for c in right_cols:
-        if not (pd.api.types.is_numeric_dtype(df_juego[c]) and float(df_juego[c].abs().max()) > 2.0):
-            col_c_right = c
-            break
+    left_cols = [c for c in df_juego.columns if "left" in c]
+    right_cols = [c for c in df_juego.columns if "right" in c]
+    col_c_left = next(
+        (
+            c
+            for c in left_cols
+            if not (
+                pd.api.types.is_numeric_dtype(df_juego[c])
+                and df_juego[c].abs().max() > 2
+            )
+        ),
+        left_cols[-1],
+    )
+    col_c_right = next(
+        (
+            c
+            for c in right_cols
+            if not (
+                pd.api.types.is_numeric_dtype(df_juego[c])
+                and df_juego[c].abs().max() > 2
+            )
+        ),
+        right_cols[-1],
+    )
 
     mapa_num = {-1: "UP", 0: "STAY", 1: "DOWN"}
     comandos = ["UP", "STAY", "DOWN"]
 
-    f_izq = []
-    f_der = []
-    total_filas = len(df_juego)
-
-    for cmd in comandos:
-        cont_izq = 0
-        cont_der = 0
-        for i in range(total_filas):
-            val_l = df_juego[col_c_left].iloc[i]
-            if pd.api.types.is_numeric_dtype(df_juego[col_c_left]):
-                etq_l = mapa_num[int(val_l)] if int(val_l) in mapa_num else ""
-            else:
-                etq_l = str(val_l).strip().upper()
-            if etq_l == cmd:
-                cont_izq = cont_izq + 1
-
-            val_r = df_juego[col_c_right].iloc[i]
-            if pd.api.types.is_numeric_dtype(df_juego[col_c_right]):
-                etq_r = mapa_num[int(val_r)] if int(val_r) in mapa_num else ""
-            else:
-                etq_r = str(val_r).strip().upper()
-            if etq_r == cmd:
-                cont_der = cont_der + 1
-
-        if total_filas > 0:
-            f_izq.append(cont_izq / total_filas)
-            f_der.append(cont_der / total_filas)
+    def freqs_comandos(serie: pd.Series) -> np.ndarray:
+        if pd.api.types.is_numeric_dtype(serie):
+            s = serie.map(mapa_num).fillna("")
         else:
-            f_izq.append(0.0)
-            f_der.append(0.0)
+            s = serie.astype(str).str.strip().str.upper()
+        total = len(s)
+        if total == 0:
+            return np.zeros(3, dtype=float)
+        return np.array([(s == cmd).sum() / total for cmd in comandos], dtype=float)
 
     n_vuelos = len(d.vuelos)
     nombre_izq = str(rec["bot"].iloc[0])
-    if len(rec) > n_vuelos:
-        nombre_der = str(rec["bot"].iloc[n_vuelos])
-    else:
-        nombre_der = "right"
+    nombre_der = str(rec["bot"].iloc[n_vuelos]) if len(rec) > n_vuelos else "right"
 
-    dist_izq = []
-    dist_der = []
-    for i in range(len(rec)):
-        dist_val = float(rec["distancia"].iloc[i])
-        if i < n_vuelos:
-            dist_izq.append(dist_val)
-        else:
-            dist_der.append(dist_val)
+    f_izq = freqs_comandos(df_juego[col_c_left])
+    f_der = freqs_comandos(df_juego[col_c_right])
+
+    dist_izq = rec["distancia"].iloc[:n_vuelos].to_numpy(dtype=float)
+    dist_der = rec["distancia"].iloc[n_vuelos:].to_numpy(dtype=float)
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.5))
 
@@ -2173,9 +2054,9 @@ def _():
 
     Una fila por punto (intercambio terminado en punto) con las columnas:
 
-- **`tick`:** el `end_tick` del intercambio;
-- **`diferencia`:** puntos acumulados en toda la partida por el bot de la izquierda menos los del de la derecha;
-- **`fin_set`:** `True` si ese punto cierra un set, según `pe.set_won` aplicado al marcador del set (que vuelve a 0–0 al empezar el siguiente).
+    - **`tick`:** el `end_tick` del intercambio;
+    - **`diferencia`:** puntos acumulados en toda la partida por el bot de la izquierda menos los del de la derecha;
+    - **`fin_set`:** `True` si ese punto cierra un set, según `pe.set_won` aplicado al marcador del set (que vuelve a 0–0 al empezar el siguiente).
 
     **Ejemplo:** con la partida de ejemplo las primeras filas son:
 
