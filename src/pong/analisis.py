@@ -3,12 +3,12 @@
 Este módulo no lo modificas: lo importa el notebook. Contiene
 
 - lo que usas en tus funciones: la clase :class:`Datos`, :func:`filas_vuelo`
-  y :func:`figura_sin_datos`;
+y :func:`figura_sin_datos`;
 - lo que usa el propio notebook para cargar la partida con tus funciones
-  L1–L4 (:func:`cargar`, que antes comprueba con
-  :func:`comprobar_coherencia` que lo que devuelven es coherente, y
-  :func:`resumen`) y para mostrar cada figura aunque esté por hacer o falle
-  (:func:`mostrar` y :func:`apartado`).
+L1–L4 (:func:`cargar`, que antes comprueba con
+:func:`comprobar_coherencia` que lo que devuelven es coherente, y
+:func:`resumen`) y para mostrar cada figura aunque esté por hacer o falle
+(:func:`mostrar` y :func:`apartado`).
 """
 
 from __future__ import annotations
